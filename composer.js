@@ -1,0 +1,270 @@
+// This workspace is separate from both the lesson and Free play loops.
+const examples=[
+  {title:'Window Seat',style:'Lo-fi',bpm:84,kick:[1,7,11],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[7,7],[11,3]],lead:[[3,12],[6,15],[10,19],[15,10]],sample:[1,9],roots:[0,-2,-5,-2],parts:['CD','ABD','ABCD','CD'],
+    tip:['截取一声短钢琴和弦，放在每小节第 1 和第 3 拍。听鼓和贝斯先后进入，尾奏只留旋律和采样。','Trim a short piano chord. Play it on beats 1 and 3. Bring in drums and bass, then leave just the melody and sample for the outro.']},
+  {title:'Night Bus',style:'House',bpm:124,kick:[1,5,9,13],snare:[5,13],hat:[3,7,11,15],bass:[[3,0],[7,0],[11,7],[15,10]],lead:[[1,12],[4,19],[7,15],[11,12],[14,19]],sample:[4,12],roots:[0,0,-5,-2],parts:['A','ABD','ABCD','AD'],
+    tip:['从本机音乐里切一小段人声，放在第 4、12 步。四拍底鼓保持不变，让贝斯在底鼓之间出现。','Cut a short vocal from your music and trigger it on steps 4 and 12. Keep a four-on-the-floor kick and let the bass answer between kicks.']},
+  {title:'Paper Planes',style:'Breakbeat',bpm:104,kick:[1,4,8,11,15],snare:[5,13],hat:[1,3,6,7,9,11,14,16],bass:[[1,0],[4,12],[8,10],[11,7]],lead:[[2,19],[7,15],[10,12],[14,10]],sample:[1,7,15],roots:[0,3,0,-2],parts:['BD','AB','ABCD','D'],
+    tip:['录一声拍手或敲杯声，切掉前面的空白。第 1、7、15 步触发，最后把鼓和贝斯抽掉，只留下这段声音。','Trim the silence before a clap or glass tap. Trigger it on steps 1, 7 and 15. Drop the drums and bass at the end to expose the sample.']}
+]
+const guideLinks=[
+  ['EP Sample Tool','https://teenage.engineering/apps/ep-sample-tool'],
+  ['USB','https://teenage.engineering/guides/ep-133/how-to'],
+  ['SAMPLE','https://teenage.engineering/guides/ep-133/functions'],
+  ['SONG','https://teenage.engineering/guides/ep-133/modes'],
+  ['QuickTime','https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac']
+]
+function macGuide(){
+  const steps=[
+    [t('选择 Mac 到 EP-133 的连接方式','Choose a route from your Mac'),
+     t('先降低音量。Mac「系统设置 → 声音 → 输出」能看到 EP-133 时，用 USB-C 数据线连接并选它，在真机按 SAMPLE，用 + 选 USB 立体声。仅看到 MIDI 不等于有 USB 音频。','Start with the volume low. Connect via USB-C. If the EP-133 appears under System Settings → Sound → Output, select it. Press SAMPLE on the device and use + to choose stereo USB. MIDI alone carries no audio.'),
+     t('没有 USB 音频时，用 3.5 mm 立体声线把 Mac 耳机口接到 EP-133 的 INPUT，Mac 选耳机输出，真机选 IN 立体声。也可在下方截取 WAV，用官方 EP Sample Tool 传到空槽，再用 SOUND 分配。','Without USB audio, run a stereo 3.5 mm cable from the Mac headphone jack to INPUT. Select headphones on the Mac and stereo IN on the device. Or trim a WAV below, transfer it to an empty slot with EP Sample Tool and assign it via SOUND.')],
+    [t('采一段，先听再录','Capture one sound'),
+     t('用自己有权使用的音乐。先选 D 组，按 SAMPLE，确认上一步的音源。播放 Mac 音乐，X 调输入电平，Y 调触发阈值。在目标声音开始时按住空垫 D1，松开结束。停掉 Mac 音乐，再敲 D1 试听。','Use music you can sample. Select group D, press SAMPLE and verify the input. Play the Mac audio. Set input level with X and trigger threshold with Y. Hold empty pad D1 for the phrase, then release. Stop the Mac and tap D1 to audition.'),
+     t('按 SHIFT + SOUND 找到 TRIM，去掉开头空白。先试 0.2–0.5 秒的短音。若采整小节，4/4 下时长为 240 ÷ BPM 秒，只在第 1 步触发，避免叠音。','Open TRIM with SHIFT + SOUND and remove leading silence. Start with a 0.2–0.5 second hit. For a full 4/4 bar use 240 ÷ BPM seconds and trigger only on step 1 to avoid overlap.')],
+    [t('按下方谱例录成四组','Record four groups from the recipe'),
+     t('按 TEMPO 转 X 到示例速度。A 组 1、2、3 分配底鼓、军鼓、闭镲。B 组放贝斯，C 组放键盘，D 组放采样。MAIN 下按住 SHIFT 和 − 回 1.1.1。每按 + 前进一格，按住 RECORD 敲垫写入。','Set BPM with TEMPO and X. Assign kick, snare and closed hat to A1–3, bass to B, keys to C and the sample to D. In MAIN hold SHIFT and − to reach 1.1.1. Press + to advance a step. Hold RECORD and tap a pad to write.'),
+     t('谱例中 7(+3) 指第 7 步弹根音上方 3 个半音。B、C 可先选音色再按 KEYS 弹。先练好一小节，再做变奏。','In the recipe, 7(+3) means play three semitones above the root on step 7. Select a bass or keys sound and press KEYS to play pitches. Get one bar right before adding variations.')],
+    [t('从场景排成整首歌','Arrange scenes into a song'),
+     t('按下方勾选的组搭第一段。SHIFT + MAIN 复制场景，编辑新场景，按组键与 − / + 选择所需 Pattern 或空 Pattern。逐段复制、增减声部，记下场景号。','Start with the groups checked for the intro. Duplicate the scene with SHIFT + MAIN. In the new scene hold a group and use − or + to select its pattern or an empty pattern. Repeat for each section and note the scene numbers.'),
+     t('按住 MAIN 再按 ENTER 进歌曲列表。SHIFT 加 − / + 选场景，SHIFT + A 添加位置，− / + 移动位置。若每个场景只有一小节，四小节段落就连续排四次。SHIFT + PLAY 从头播放。','Hold MAIN and press ENTER for the song list. SHIFT with − or + selects a scene. SHIFT + A adds a position. Move with − or +. Repeat a one-bar scene four times for a four-bar section. SHIFT + PLAY starts from the beginning.')],
+    [t('录回 Mac 并保存','Record the finished performance on Mac'),
+     t('让 Mac 输出回到内置扬声器或耳机。打开 QuickTime Player → 文件 → 新建音频录制，在录制选项中把麦克风设为 EP-133。若没有该输入，用 EP-133 OUTPUT 接外置声卡的线路输入，选声卡。不要把 Mac 耳机口当立体声线路输入。','Return Mac output to its speakers or headphones. In QuickTime Player choose File → New Audio Recording. Select EP-133 as the microphone. If unavailable, connect OUTPUT to an audio interface’s line inputs and select the interface. The Mac headphone jack is not a stereo line input.'),
+     t('把软件监听音量拉低，先试录 5 秒检查电平。电脑先开始录，真机按 SHIFT + PLAY。尾音结束后停录，文件 → 存储。下方 WAV 按钮只导出网页编排，不会录真机。','Turn monitoring down and check levels with a five-second test. Start recording on the Mac, then press SHIFT + PLAY on the device. Let the tail fade, stop and choose File → Save. WAV export below renders the browser arrangement only.')]
+  ]
+  return '<details class="mac"><summary>'+t('真机教程 · Mac 采样 → 编曲 → 录回电脑','Hardware guide · Mac sampling → song → recording')+'</summary>'+
+    steps.map(([name,...lines],i)=>'<h3>'+two(i+1)+'　'+name+'</h3>'+lines.map(line=>'<p>'+line+'</p>').join('')).join('')+
+    '<div class="links">'+guideLinks.map(([text,url])=>'<a href="'+url+'" target="_blank" rel="noreferrer">'+text+' ↗</a>').join('')+'</div></details>'
+}
+const rate=44100
+function wav(buffer){
+  const channels=buffer.numberOfChannels,frames=buffer.length,size=frames*channels*2
+  const out=new ArrayBuffer(size+44),view=new DataView(out)
+  const word=(i,n)=>view.setUint16(i,n,true),long=(i,n)=>view.setUint32(i,n,true)
+  const tag=(i,s)=>[...s].forEach((ch,k)=>view.setUint8(i+k,ch.charCodeAt(0)))
+  tag(0,'RIFF');long(4,36+size);tag(8,'WAVE');tag(12,'fmt ');long(16,16)
+  word(20,1);word(22,channels);long(24,buffer.sampleRate);long(28,buffer.sampleRate*channels*2)
+  word(32,channels*2);word(34,16);tag(36,'data');long(40,size)
+  for(let ch=0;ch<channels;ch++){
+    const samples=buffer.getChannelData(ch)
+    for(let i=0;i<frames;i++)view.setInt16(44+2*(i*channels+ch),Math.round(clamp(samples[i],-1,1)*32767),true)
+  }
+  return new Blob([out],{type:'audio/wav'})
+}
+function downloadWav(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a')
+  a.href=url;a.download=name+'.wav';a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function excerpt(buffer,start,length){
+  const sr=buffer.sampleRate,offset=Math.min(buffer.length-1,Math.round(start*sr))
+  const frames=Math.max(1,Math.min(buffer.length-offset,Math.round(length*sr)))
+  const copy=new AudioBuffer({length:frames,sampleRate:sr,numberOfChannels:Math.min(2,buffer.numberOfChannels)})
+  for(let i=0;i<copy.numberOfChannels;i++){
+    const data=copy.getChannelData(i)
+    data.set(buffer.getChannelData(i).subarray(offset,offset+frames))
+    const fade=Math.floor(Math.min(frames/2,sr*.005))
+    for(let j=0;j<fade;j++){data[j]*=j/fade;data[frames-1-j]*=j/fade}
+  }
+  return copy
+}
+function project(index){
+  const own=index===3
+  const ex=own?{title:t('当前节奏','My beat'),bpm:song.bpm,parts:['ABCD','ABCD','ABCD','ABCD'],sample:[1]}:examples[index]
+  const mix=own?cloneSong(song):fresh()
+  if(!own){
+    mix.bpm=ex.bpm;mix.banks[2]['1'].voice=index===1?15:14
+    mix.banks[3]['1']={voice:[16,15,8][index],pitch:0,amp:.52}
+    mix.level=[.82,.72,.53,.68];mix.send=[0,0,.22,.12]
+  }
+  return {index,own,ex,mix,parts:ex.parts.map(groups=>({groups,bars:own?1:4}))}
+}
+function composeBar(pr,section,bar){
+  const {own,ex,mix,parts}=pr
+  const active=g=>parts[section].groups.includes(bankNames[g])
+  const notes=[]
+  const note=(step,g,p,o=0,v=1)=>{if(active(g))notes.push({step:step-1,g,p:String(p),o,v})}
+  if(own){
+    mix.seq.forEach((row,i)=>row.forEach(n=>{if(active(n.g))notes.push({...n,step:i})}))
+    if(pr.clip&&!mix.seq.flat().some(n=>n.g===3&&n.p==='1'))note(1,3,1)
+    return notes
+  }
+  const root=ex.roots[bar%4]
+  ex.kick.forEach(s=>note(s,0,1))
+  ex.snare.forEach(s=>note(s,0,2,0,.77))
+  ex.hat.forEach((s,i)=>note(s,0,3,0,i%2?.45:.68))
+  ex.bass.forEach(([s,o])=>note(s,1,1,o+root))
+  ex.lead.forEach(([s,o])=>note(s,2,1,o+root-12,.78))
+  ex.sample.forEach(s=>note(s,3,1,0,.84))
+  if(bar===parts[section].bars-1&&section<3){note(15,0,2,0,.32);note(16,0,2,0,.5)}
+  return notes
+}
+async function renderSong(pr){
+  const seconds=240/pr.mix.bpm
+  const bars=pr.parts.reduce((sum,row)=>sum+row.bars,0)
+  const length=Math.ceil((bars*seconds+1.5)*rate)
+  const ctx=new OfflineAudioContext(2,length,rate)
+  const engine=Object.create(audio)
+  engine.ctx=null;engine.mix=cloneSong(pr.mix)
+  if(pr.clip)engine.mix.banks[3]['1']={clip:pr.clip,voice:-1,amp:.75,pitch:0}
+  engine.start(ctx)
+  let at=0,hits=0
+  pr.parts.forEach((part,i)=>{
+    for(let bar=0;bar<part.bars;bar++){
+      for(const n of composeBar(pr,i,bar)){
+        engine.play(n.g,n.p,n.o,n.v,at+n.step*seconds/16)
+        hits++
+      }
+      at+=seconds
+    }
+  })
+  if(!hits)throw Error('empty')
+  const output=await ctx.startRendering()
+  let peak=0
+  for(let ch=0;ch<2;ch++){
+    const data=output.getChannelData(ch)
+    for(let i=0;i<data.length;i++){
+      if(i>=data.length-rate)data[i]*=(data.length-i)/rate
+      peak=Math.max(peak,Math.abs(data[i]))
+    }
+  }
+  if(peak<.00001)throw Error('empty')
+  for(let ch=0;ch<2;ch++){
+    const data=output.getChannelData(ch)
+    for(let i=0;i<data.length;i++)data[i]*=Math.min(1,.93/peak)
+  }
+  return wav(output)
+}
+let projects=[],selection=0,sourceFile=null,sourceName='',generation=0,previewUrl,trackBlob
+function clearPreview(){
+  generation++
+  if($('mixPlayer')){
+    $('mixPlayer').pause();$('mixPlayer').removeAttribute('src');$('mixPlayer').hidden=true
+    $('status').textContent=''
+    $('listen').disabled=$('exportWav').disabled=false
+  }
+  trackBlob=null
+  if(previewUrl)URL.revokeObjectURL(previewUrl)
+  previewUrl=null
+}
+function playBlob(blob){
+  const el=$('mixPlayer')
+  el.pause()
+  if(previewUrl)URL.revokeObjectURL(previewUrl)
+  previewUrl=URL.createObjectURL(blob);el.src=previewUrl;el.hidden=false
+  el.play().catch(()=>{})
+}
+function recipe(pr){
+  const {ex,own}=pr
+  if(own)return '<p>'+t('以当前一小节为底，每段独立开关各组。要原样导出一小节，只留第一段 1 小节，其余设为 0。','Each section uses your current bar. For a single pass, set the intro to 1 bar and the rest to 0.')+'</p>'
+  const steps=arr=>arr.map(([s,n])=>s+'('+(n>=0?'+':'')+n+')').join(' · ')
+  return '<p>'+t(...ex.tip)+'</p><details><summary>'+t('查看 16 步谱例','View the 16-step recipe')+'</summary><dl>'+
+    [[t('A1 底鼓','A1 Kick'),ex.kick.join(' · ')],[t('A2 军鼓','A2 Snare'),ex.snare.join(' · ')],[t('A3 闭镲','A3 Hat'),ex.hat.join(' · ')],[t('B 贝斯','B Bass'),steps(ex.bass)],[t('C 旋律','C Lead'),steps(ex.lead.map(([s,n])=>[s,n-12]))],[t('D1 采样','D1 Sample'),ex.sample.join(' · ')]].map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')+
+    '</dl><p>'+t('数字是第几步，括号是相对根音的半音数。B、C 每四小节依次移调 ','Numbers are steps, with pitch in semitones in parentheses. B and C transpose every four bars by ')+ex.roots.join(' / ')+t(' 半音。每段重新计数。前三段的末小节在 15、16 步加轻军鼓。',' semitones. Restart the cycle in each section. The first three sections add soft snares on steps 15 and 16 of the last bar.')+'</p></details>'
+}
+function showComposer(){
+  const pr=projects[selection],ex=pr.ex
+  const sectionNames=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
+  clearPreview()
+  $('content').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
+    '<div class="songName"><h2>'+ (pr.own?t('当前节奏','My beat'):ex.title)+'</h2><strong>'+ex.bpm+' BPM</strong></div>'+recipe(pr)+macGuide()+
+    '<div class="sampleBox"><div class="sampleTop"><strong>'+t('01　截取本机音乐','01　Sample local music')+'</strong><button id="chooseClip">'+t('选音频文件','Choose audio')+'</button></div>'+
+    '<input type="file" id="songFile" hidden accept="audio/*"><p id="sampleMsg"></p>'+
+    '<div id="trimBox" hidden><div class="crop"><label>'+t('起点 / 秒','Start / s')+' <input id="startSec" type="number" min="0" step="0.01"></label><label>'+t('长度 / 秒','Length / s')+' <input id="lenSec" type="number" min="0.01" max="15" step="0.01"></label></div>'+
+    '<div class="clipActions"><button id="audition">'+t('试听截取','Audition')+'</button><button id="saveClip">'+t('存采样 WAV','Save clip WAV')+'</button><button id="useClip">'+t('放到 D1','Use on D1')+'</button></div></div>'+
+    '<p id="activeClip"></p><button id="removeClip" hidden>'+t('还原 D1','Restore D1')+'</button></div>'+
+    '<div class="songName"><strong>'+t('02　编排歌曲','02　Arrange')+'</strong><output id="length"></output></div>'+
+    '<div id="arrange"><span></span>'+t(['A 鼓','B 贝斯','C 旋律','D 采样','小节'],['A Drums','B Bass','C Lead','D Clip','Bars']).map((s,i)=>'<small>'+(pr.own&&i<4?bankNames[i]:s)+'</small>').join('')+
+    pr.parts.map(({groups,bars},i)=>'<span>'+sectionNames[i]+'</span>'+[...bankNames].map(g=>'<button data-part="'+i+'" data-group="'+g+'" aria-label="'+sectionNames[i]+' '+g+'" aria-pressed="'+groups.includes(g)+'">'+g+'</button>').join('')+
+    '<select data-bars="'+i+'" aria-label="'+sectionNames[i]+t('小节数',' bars')+'">'+[0,1,2,3,4,6,8].map(n=>'<option '+(bars===n?'selected':'')+'>'+n+'</option>').join('')+'</select>').join('')+
+    '</div><p class="caption">'+t('点亮的组参与演奏。0 小节跳过该段。内容仅在本页保留，不改动原始循环。','Lit groups play. Set bars to 0 to skip a section. Edits stay on this page and leave your original loop intact.')+'</p>'+
+    '<div id="bounce"><button id="listen" class="primary">'+icon('Play')+t('试听成曲','Preview song')+'</button><button id="exportWav" class="primary">'+t('导出 WAV','Export WAV')+'</button></div>'+
+    '<div id="status" role="status"></div><audio id="mixPlayer" controls hidden></audio>'
+  function changed(){
+    clearPreview()
+    const bars=pr.parts.reduce((a,b)=>a+b.bars,0)
+    $('length').textContent=bars+t(' 小节',' bars')+' · '+(bars*240/ex.bpm).toFixed(1)+' s'
+  }
+  document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{selection=+b.dataset.track;showComposer()})
+  document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{
+    const part=pr.parts[b.dataset.part],g=b.dataset.group
+    part.groups=part.groups.includes(g)?part.groups.replace(g,''):part.groups+g
+    b.setAttribute('aria-pressed',part.groups.includes(g));changed()
+  })
+  document.querySelectorAll('[data-bars]').forEach(b=>b.onchange=()=>{pr.parts[b.dataset.bars].bars=+b.value;changed()})
+  function source(){
+    $('trimBox').hidden=!sourceFile
+    $('sampleMsg').textContent=sourceFile?sourceName+' · '+sourceFile.duration.toFixed(2)+' s':t('可跳过。选自己有权使用的音频，最大 50 MB，只在本机处理。','Optional. Choose audio you can sample, up to 50 MB. Files stay local.')
+    if(sourceFile){
+      $('startSec').max=Math.max(0,sourceFile.duration-.01)
+      $('startSec').value=pr.start??0
+      $('lenSec').value=pr.duration??Math.min(.38,sourceFile.duration)
+    }
+    $('activeClip').textContent=pr.clip?'D1 · '+pr.clipName+' · '+pr.clip.duration.toFixed(2)+' s':(pr.own?t('D1 沿用当前音色。载入片段只替换编曲副本，若 D1 没有音符则每小节开头触发。','D1 uses your sound. Replacing it affects only this arrangement. An empty D1 track triggers on step 1.'):t('D1 先用合成声音示范，可替换为你截取的片段。','D1 starts with a synth sound. Replace it with your own clip.'))
+    $('removeClip').hidden=!pr.clip
+  }
+  source();changed()
+  $('chooseClip').onclick=()=>$('songFile').click()
+  $('songFile').onchange=async e=>{
+    const file=e.target.files[0];e.target.value=''
+    if(!file)return
+    if(file.size>50*1024*1024){$('sampleMsg').textContent=t('请选择 50 MB 以内的音频。','Choose audio up to 50 MB.');return}
+    audio.start()
+    const box=$('sampleMsg')
+    box.textContent=t('正在读取…','Decoding…')
+    try{
+      const decoded=await audio.ctx.decodeAudioData(await file.arrayBuffer())
+      if(!box.isConnected)return
+      sourceFile=decoded;sourceName=file.name
+      for(const x of projects){delete x.start;delete x.duration}
+      source()
+    }catch{box.textContent=t('无法读取，请试试 WAV 或 MP3。','Could not decode. Try a WAV or MP3.')}
+  }
+  function slice(){
+    pr.start=clamp(+$('startSec').value,0,Math.max(0,sourceFile.duration-.01))
+    pr.duration=clamp(+$('lenSec').value,.01,Math.min(15,sourceFile.duration-pr.start))
+    $('startSec').value=pr.start.toFixed(2);$('lenSec').value=pr.duration.toFixed(2)
+    return excerpt(sourceFile,pr.start,pr.duration)
+  }
+  $('audition').onclick=()=>playBlob(wav(slice()))
+  $('saveClip').onclick=()=>downloadWav(wav(slice()),'EP133-sample')
+  $('useClip').onclick=()=>{pr.clip=slice();pr.clipName=sourceName;source();changed()}
+  $('removeClip').onclick=()=>{delete pr.clip;source();changed()}
+  async function output(save){
+    const token=generation
+    $('listen').disabled=$('exportWav').disabled=true
+    $('status').textContent=t('正在合成…','Rendering…')
+    try{
+      const blob=trackBlob||await renderSong(pr)
+      if(token!==generation||!dialog.open)return
+      trackBlob=blob
+      if(save)downloadWav(blob,'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
+      else playBlob(blob)
+      $('status').textContent=t('立体声 WAV · 44.1 kHz / 16 位 · 包含 1.5 秒尾音','Stereo WAV · 44.1 kHz / 16-bit · 1.5 s tail')
+    }catch(error){
+      if(token===generation)$('status').textContent=error.message==='empty'?t('没有可听的音符。请检查组开关、小节数和原循环。','No audible notes. Check groups, bars and the source loop.'):t('无法合成，试试减少小节数。','Could not render. Try fewer bars.')
+    }finally{if(token===generation)$('listen').disabled=$('exportWav').disabled=false}
+  }
+  $('listen').onclick=()=>output(false)
+  $('exportWav').onclick=()=>output(true)
+}
+$('compose').onclick=()=>{
+  if(rec){toast(t('请先按 RECORD 结束录音','Press RECORD to finish recording first'));return}
+  if(inspecting)setInspect(false)
+  if(playing){stop();render()}
+  if(!projects.length)projects=[0,1,2,3].map(project)
+  else{
+    const previous=projects[3]
+    const next=project(3)
+    // Refresh the source loop but keep the user's section settings and sample.
+    Object.assign(previous,{ex:next.ex,mix:next.mix})
+  }
+  dialog.classList.add('composer')
+  modal(t('编曲实例','Compose'),'')
+  showComposer()
+}
+dialog.addEventListener('close',()=>{
+  if(dialog.classList.contains('composer')){
+    clearPreview();dialog.classList.remove('composer');$('content').replaceChildren()
+  }
+})
