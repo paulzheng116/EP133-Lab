@@ -1,0 +1,39 @@
+# EP–133 练习室
+
+双击 EP133.html 即可离线使用，无需安装依赖。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
+
+右上角选择「中文」或「EN」。切换语言保留当前练习、循环和播放状态。浏览器允许本地存储时会记住语言。
+
+Choose **EN** in the upper right for English. You can switch languages mid-lesson or while a loop plays. Open **On device** for steps to follow on the physical EP-133.
+
+## 练习方式
+
+- A–D 切换组。数字键、句点和 Return 对应十二个垫。空格播放或停止，R 录音，K 切换 KEYS。
+- 鼠标依次点 RECORD、PLAY 进入四拍预备。逐步写入时，停播后先点 RECORD 再点垫，也可以在键盘上按住 R 敲垫。
+- 旋钮可上下拖动或使用滚轮。自由演奏右侧的十六格用于编辑所选垫，底部的十六格显示整段循环。
+- 自由演奏首次打开时带入当前课堂循环。之后可以用「载入课堂循环」重新载入。清空、载入示范或课堂循环前会自动保留一份临时备份。切换课程会重置课堂循环，刷新会丢失所有音频和循环。课程完成标记尝试存储在当前浏览器中。
+- MIDI 为可选的只读输入。点击「连接 MIDI」后才请求浏览器权限。只处理 EP-133 的 Note On，按 36–83 映射四组。真机音符输出需要另行配置。不会读取设备的音色、项目、模式或功能键，也不会发送 MIDI。无需连接即可练习。
+
+## 模拟范围
+
+非官方教学工具。浏览器合成音色，A 组 1、2、3 预设底鼓、军鼓、闭镲。以单小节 4/4、16 步为基础，实时录音自动对齐。KEYS 采用半音阶，SAMPLE 可导入本地短音频（20 MB、15 秒以内），FX 简化为延迟，SHIFT 与 MAIN 组合进行临时循环备份。未仿真完整固件、速度感应、场景、项目存储、麦克风采样和全部组合键。
+
+参考 [入门](https://teenage.engineering/guides/ep-133/get-started)、[模式](https://teenage.engineering/guides/ep-133/modes)、[按键组合](https://teenage.engineering/guides/ep-133/buttons-and-combos)、[MIDI 音符表](https://teenage.engineering/guides/ep-133/system)。图标来自 Lucide，许可见 icons-license.txt。
+
+## 面板来源
+
+机身使用 [teenage engineering EP–133 官方指南](https://teenage.engineering/guides/ep-133) 的[面板 SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2_opt.svg)，原图归 teenage engineering 所有。透明按键与练习提示叠在原图上，运行时移动原图推子并点亮屏幕数字。图中的其他状态图标为静态示意，播放、录音、组别和速度以指示灯及底栏为准。
+
+## 修改
+
+直接编辑 index.html、style.css、audio.js、lessons.js、english.js、app.js。在本目录运行 `node build.mjs` 即可重新打包 EP133.html。
+
+## 按键说明、重置和编曲
+
+- 「按键说明 / Controls」进入只读模式。面板和索引里的 34 个控件都能点。按 Esc 或退出说明回到之前的练习。
+- 「重置节奏 / Reset beat」选择当前垫、当前组或全部组，立即清除该范围的网页循环音符。用同一菜单恢复最近一次备份。跟练和自由演奏的循环彼此独立。重置课堂音符会让本课提示回到第一步。
+- 「编曲实例 / Compose」提供 Lo-fi、House、Breakbeat 和当前节奏。三个示例均为本地合成的短曲，打开「查看 16 步谱例」可以跟着重建。切换到「当前节奏」时以打开编曲窗口时的网页循环为准。
+- 选择有使用权的 Mac 音频（最多 50 MB），按秒设置起点和长度（最多 15 秒）。可以试听、保存采样 WAV，或放到编曲副本的 D1。更换 D1 不会改动原循环。每段分别开关组并选小节数。导出立体声 44.1 kHz / 16-bit PCM WAV，末尾留出 1.5 秒淡出。刷新页面前请先保存。
+- 点击「真机教程」查看 USB、3.5 mm 和文件传样路线，以及场景编排和 QuickTime 录音方法。网页不会自动抓取系统声音、读取真机项目或替你清空 EP-133。
+
+Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-and-record) / [USB sampling](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [Song mode](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
