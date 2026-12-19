@@ -37,3 +37,12 @@ Choose **EN** in the upper right for English. You can switch languages mid-lesso
 - 点击「真机教程」查看 USB、3.5 mm 和文件传样路线，以及场景编排和 QuickTime 录音方法。网页不会自动抓取系统声音、读取真机项目或替你清空 EP-133。
 
 Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-and-record) / [USB sampling](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [Song mode](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
+
+## 开源许可 / License
+
+原创代码采用 [MIT 许可证](LICENSE)。本项目为非官方、非商业练习工具，与 teenage engineering 无隶属关系。
+
+- MIT 许可不涵盖 teenage engineering 的面板图，包括 `panel.svg`、HTML 内嵌副本和截图中的面板。根据[官方条款](https://teenage.engineering/terms-of-service)，商业使用官方素材须取得书面授权。
+- Lucide 图标遵循[原许可](icons-license.txt)。
+
+The original code is licensed under the [MIT License](LICENSE). This is an unofficial, non-commercial practice tool unaffiliated with teenage engineering. The MIT license excludes teenage engineering’s panel artwork, including copies embedded in HTML and screenshots. Commercial use of that artwork requires written authorization under [their terms](https://teenage.engineering/terms-of-service). Lucide icons retain [their own licenses](icons-license.txt).
