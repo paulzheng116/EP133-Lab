@@ -94,6 +94,67 @@ const digits=Array.from({length:3},(_,i)=>{
     return part
   })
 })
+// The guide SVG combines several icons in a single path. Mask only the icon
+// layer, leaving the glass, seven-segment digits and case untouched.
+const lamps=[
+ ['A',61,168],['B',61,188],['C',61,208],['D',61,228],
+ ['KEYS',21,208],['FADER',21,228],['MIDI',101,168],['SHIFT',81,188],
+ ['SAVE',121,188],['BAR',141,168],['TIC',141,188],['SOUND',81,228,38],
+ ['MAIN',141,228,38],['TEMPO',201,228,38],['BPM',241,168],['ERASE',241,228,38],
+ ['RECORD',161,208],['PLAY',181,208],['LOOP',201,208],['SAMPLE',261,168],['TIMING',381,208],
+ ['FX',241,208,58],['METRO',241,188],['NOTE',81,208],['MUTE',21,188],
+ ['LEVEL',321,168,38,38],['BEAT0',381,168],['BEAT1',400,168],['BEAT2',400,187],['BEAT3',381,187]
+]
+function createDisplay(){
+  const make=tag=>document.createElementNS(art.namespaceURI,tag)
+  const mask=make('mask'),icons=make('g')
+  mask.id='displayLights'
+  mask.setAttribute('maskUnits','userSpaceOnUse')
+  function rect(x,y,width=19,height=19,fill='black'){
+    const r=make('rect')
+    for(const [key,value] of Object.entries({x,y,width,height,fill}))r.setAttribute(key,value)
+    mask.append(r)
+    return r
+  }
+  rect(0,0,442,608,'#242424')
+  const windows=new Map(lamps.map(([name,x,y,w,h])=>[name,rect(x,y,w,h,'#242424')]))
+  art.insertBefore(mask,paths[78])
+  art.insertBefore(icons,paths[78])
+  icons.setAttribute('mask','url(#displayLights)')
+  icons.append(...paths.slice(78,188))
+  const pulses=new Map()
+  let active=new Set()
+  function sync(){
+    const next=new Set([bankNames[group],mode,...pulses.keys()])
+    if(mode==='TEMPO')next.add('BPM')
+    if(mode==='MAIN'&&!count)next.add('BAR')
+    if(mode==='TIMING')next.add('TIC')
+    if(keys)next.add('KEYS')
+    if(erase)next.add('ERASE')
+    if(shift)next.add('SHIFT')
+    if(midiPort)next.add('MIDI')
+    if(rec)next.add('RECORD')
+    if(!volume||!song.level[group])next.add('MUTE')
+    if(playing){
+      next.add('PLAY')
+      if(!count)next.add('LOOP')
+      next.add('BEAT'+(count?count-1:Math.floor(cursor/4)))
+      if(count||(rec&&song.metro&&cursor%4===0))next.add('METRO')
+    }
+    for(const [name,r] of windows){
+      if(active.has(name)!==next.has(name))r.setAttribute('fill',next.has(name)?'white':'#242424')
+    }
+    active=next
+  }
+  function pulse(name,ms=180){
+    clearTimeout(pulses.get(name))
+    pulses.set(name,setTimeout(()=>{pulses.delete(name);sync()},ms))
+    sync()
+  }
+  return {sync,pulse}
+}
+const display=createDisplay()
+
 const stepKeys=Array.from({length:16},(_,i)=>{
   const b=document.createElement('button')
   b.onclick=()=>{if(!inspecting&&allowed('seek')){stop();cursor=i;render()}}
@@ -140,6 +201,7 @@ function flash(id){
   b.timeout=setTimeout(()=>b.classList.remove('pressed'),110)
 }
 function hit(p,v=1){
+  display.pulse('NOTE',110)
   const led=$('led'+p)
   led.classList.add('lit')
   clearTimeout(led.timer)
@@ -174,6 +236,7 @@ function play(){
   schedule();timer=setInterval(schedule,15)
 }
 function updateTime(){
+  display.sync()
   let unit='BAR',value='1'+(1+Math.floor(cursor/4))+(1+cursor%4)
   if(mode==='TEMPO'){unit='BPM';value=song.bpm}
   if(mode==='SOUND'){unit='SND';value=selected().clip?999:sounds[selected().voice]?.[0]||0}
@@ -233,6 +296,8 @@ function turn(id,value){
   if(!allowed(id))return
   audio.start()
   let v=clamp(value),read=Math.round(v*100)+'%'
+  const knobLights={MAIN:['SAMPLE','FX'],SOUND:['LEVEL','NOTE'],FX:['FX','METRO'],TIMING:['TIC','METRO'],TEMPO:['BPM','METRO']}
+  display.pulse(id==='volume'?'LEVEL':knobLights[mode][id==='X'?0:1],350)
   if(id==='volume')volume=v
   else if(mode==='FX'&&id==='X'){song.delay=v;read=Math.round(30+450*v)+' ms'}
   else if(mode==='MAIN'){
@@ -252,6 +317,7 @@ function turn(id,value){
 }
 $('slider').oninput=e=>{
   if(!allowed('slider')){render();return}
+  display.pulse('FADER',350)
   const level=+e.target.value
   ;(mode==='FX'?song.send:song.level)[group]=level/100
   audio.sync()
@@ -286,7 +352,7 @@ function action(id,v=1){
   if(shift&&id!=='SHIFT'){
     shift=false
     if(id==='minus'||id==='plus'){cursor=0;toast(t('回到第 1 步','Back to step 1'))}
-    else if(id==='MAIN'){snapshot();toast(t('已备份当前循环，可在自由演奏中恢复','Loop backed up. Restore it in Free play.'))}
+    else if(id==='MAIN'){display.pulse('SAVE',550);snapshot();toast(t('已备份当前循环，可在自由演奏中恢复','Loop backed up. Restore it in Free play.'))}
     else toast(t('此组合未模拟，按 ? 查看练习范围','This shortcut is unavailable. Press ? for help.'))
     render();return
   }
@@ -307,17 +373,17 @@ function action(id,v=1){
 
       }else if(mode==='TEMPO'){
         song.bpm=clamp(song.bpm+d,60,180);event='X'
-      }else if(mode==='MAIN')cursor=(cursor+16+song.interval*d)%16
+      }else if(mode==='MAIN'){cursor=(cursor+16+song.interval*d)%16;display.pulse('TIC')}
       else toast(t('按 MAIN 移动步进，或用 X 旋钮调整参数','Press MAIN to move between steps or turn X to adjust'))
       break
     }
     case 'KEYS':keys=!keys;toast(keys?t('KEYS · 半音阶','KEYS · Chromatic'):t('已回到打击垫','Back to pads'));break
     case 'RECORD':rec=!rec;if(count)stop();break
     case 'PLAY':play();break
-    case 'FADER':mode='MAIN';toast(t('LEVEL · 拖动推子调节本组音量','LEVEL · Move the fader to adjust group volume'));break
+    case 'FADER':display.pulse('FADER',450);mode='MAIN';toast(t('LEVEL · 拖动推子调节本组音量','LEVEL · Move the fader to adjust group volume'));break
     case 'ERASE':erase=!erase;toast(erase?t('点一个垫，擦除它的循环音符。再按 ERASE 取消','Tap a pad to erase its notes. Press ERASE again to cancel.'):t('取消擦除','Erase canceled'));break
     case 'SHIFT':shift=!shift;toast(shift?t('再点 MAIN 备份循环，或点 − 回到开头','Press MAIN to back up the loop or − to return to the start'):t('取消组合键','SHIFT canceled'));break
-    case 'SAMPLE':$('file').click();break
+    case 'SAMPLE':display.pulse('SAMPLE',600);$('file').click();break
   }
   advance(event);render()
 }
@@ -447,7 +513,7 @@ $('file').onchange=async e=>{
     if(clip.duration>15)return toast(t('请使用 15 秒以内的短采样','Choose a sample up to 15 seconds long'))
     if(before!==song)return
     Object.assign(target,{clip,name:file.name.slice(0,20),pitch:0})
-    render();toast(t('已载入，敲击当前垫试听','Sample loaded. Tap the pad to listen.'))
+    display.pulse('SAMPLE',600);render();toast(t('已载入，敲击当前垫试听','Sample loaded. Tap the pad to listen.'))
   }catch{toast(t('无法解码，请试试 WAV 或 MP3','Couldn’t decode the file. Try WAV or MP3.'))}
 }
 $('shortcuts').onclick=()=>modal(t('键盘与鼠标','Keyboard and mouse'),
@@ -525,6 +591,7 @@ $('midi').onclick=async()=>{
 }
 // Repaint text only. Keep the active transport, song and lesson cursor intact.
 function updateMidiLabel(){
+  display.sync()
   const message=midiPort?t('EP-133 · 断开','Disconnect'):t('连接 MIDI','Connect MIDI')
   describe($('midi'),message)
   $('midi').querySelector('span').textContent=message

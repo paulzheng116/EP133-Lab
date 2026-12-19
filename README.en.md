@@ -46,7 +46,7 @@ Official guides · [Getting started](https://teenage.engineering/guides/ep-133/g
 
 ## Panel artwork
 
-The [panel SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2_opt.svg) comes from the [official EP–133 guide](https://teenage.engineering/guides/ep-133) and belongs to teenage engineering. Transparent controls and lesson prompts sit over the artwork. The fader moves and the display digits light up. Other display icons are static. Check the indicator lights and bottom strip for playback, recording, group, and tempo.
+The [panel SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2_opt.svg) comes from the [official EP–133 guide](https://teenage.engineering/guides/ep-133) and belongs to teenage engineering. Transparent controls and lesson prompts sit over the artwork. The fader moves and the display digits light up. The display tracks group, mode, playback, recording and MIDI connection. Pad hits flash the note icon and the right ring follows the beat. These mappings cover a subset of hardware states.
 
 ## Development
 

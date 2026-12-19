@@ -43,7 +43,7 @@
 
 ## 面板来源
 
-机身使用 [teenage engineering EP–133 官方指南](https://teenage.engineering/guides/ep-133) 的[面板 SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2_opt.svg)，原图归 teenage engineering 所有。透明按键与练习提示叠在原图上，运行时移动原图推子并点亮屏幕数字。图中的其他状态图标为静态示意，播放、录音、组别和速度以指示灯及底栏为准。
+机身使用 [teenage engineering EP–133 官方指南](https://teenage.engineering/guides/ep-133) 的[面板 SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2_opt.svg)，原图归 teenage engineering 所有。透明按键与练习提示叠在原图上，运行时移动原图推子并点亮屏幕数字。屏幕按组别、模式、录放和 MIDI 连接状态点灯，敲垫时音符短闪，播放时右侧圆环按拍推进。灯号为模拟器映射，未覆盖真机全部状态。
 
 ## 修改
 

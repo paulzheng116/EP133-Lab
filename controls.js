@@ -46,6 +46,8 @@ const controlsList=['MAIN','SOUND','TEMPO','SAMPLE','TIMING','FX','ERASE','RECOR
 const controlName=id=>({plus:'+',minus:'−',slider:'FADER ↕',volume:'VOLUME'})[id]||id
 function showControl(id){
   focusControl=id
+  const light={slider:'FADER',volume:'LEVEL',X:'SAMPLE',Y:'FX',plus:'TIC',minus:'TIC'}
+  display.pulse(pads.includes(id)?'NOTE':light[id]||id,550)
   document.querySelectorAll('.inspected,.target').forEach(el=>el.classList.remove('inspected','target'))
   $(id).classList.add('inspected')
   const info=controlInfo(id)
