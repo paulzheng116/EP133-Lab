@@ -428,8 +428,9 @@ function updateJam(){
   $('context').textContent=bankNames[group]+' · '+pad+'  /  '+labelFor(selected())
   $('undo').disabled=!backups.has(song)
 }
-$('jam').onclick=openJam
+$('jam').onclick=()=>{leaveComposer();openJam()}
 $('guide').onclick=()=>{
+  if(leaveComposer()&&guided)return
   if(guided)return catalog()
   guided=true;song=lessonSong
   // Restart an unfinished exercise so mode and transport match its first task.
@@ -464,7 +465,7 @@ let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
   if(inspecting&&e.key==='Escape'&&!dialog.open){setInspect(false);return}
-  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
+  if(!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
   if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return
   if(e.key==='Escape'){
     if(playing||rec){
@@ -498,7 +499,7 @@ function detach(){
   updateMidiLabel()
 }
 function onMidi({data:[status,note,velocity]}){
-  if(inspecting||dialog.open||(status&240)!==144||!velocity)return
+  if(inspecting||!$('arranger').hidden||dialog.open||(status&240)!==144||!velocity)return
   if(note<36||note>83){toast(t('收到音符 '+note+' · 练习映射为 36–83','Note '+note+' is outside the 36–83 range.'));return}
   const g=Math.floor((note-36)/12)
   if(g!==group&&!keys){
@@ -566,6 +567,7 @@ for(const code of ['zh','en'])$(code).onclick=()=>{
   if(inspecting)showControl(focusControl)
   else if(guided){showLesson();render()}
   else showJam()
+  if(!$('arranger').hidden)showComposer()
 }
 localize()
 loadLesson(0)

@@ -4,7 +4,7 @@ function toolsText(){
   $('inspect').textContent=inspecting?t('退出说明','Exit guide'):t('按键说明','Controls')
   $('inspect').setAttribute('aria-pressed',inspecting)
   $('resetBeat').textContent=t('重置节奏','Reset beat')
-  $('compose').textContent=t('编曲实例','Compose')
+  $('compose').lastChild.textContent=t('编曲实例','Compose')
 }
 function controlInfo(id){
   if(pads.includes(id)){

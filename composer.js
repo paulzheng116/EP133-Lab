@@ -1,11 +1,19 @@
 // This workspace is separate from both the lesson and Free play loops.
 const examples=[
-  {title:'Window Seat',style:'Lo-fi',bpm:84,kick:[1,7,11],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[7,7],[11,3]],lead:[[3,12],[6,15],[10,19],[15,10]],sample:[1,9],roots:[0,-2,-5,-2],parts:['CD','ABD','ABCD','CD'],
+  {title:'Window Seat',clipVoice:16,style:'Lo-fi',bpm:84,kick:[1,7,11],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[7,7],[11,3]],lead:[[3,12],[6,15],[10,19],[15,10]],sample:[1,9],roots:[0,-2,-5,-2],parts:['CD','ABD','ABCD','CD'],
     tip:['截取一声短钢琴和弦，放在每小节第 1 和第 3 拍。听鼓和贝斯先后进入，尾奏只留旋律和采样。','Trim a short piano chord. Play it on beats 1 and 3. Bring in drums and bass, then leave just the melody and sample for the outro.']},
-  {title:'Night Bus',style:'House',bpm:124,kick:[1,5,9,13],snare:[5,13],hat:[3,7,11,15],bass:[[3,0],[7,0],[11,7],[15,10]],lead:[[1,12],[4,19],[7,15],[11,12],[14,19]],sample:[4,12],roots:[0,0,-5,-2],parts:['A','ABD','ABCD','AD'],
+  {title:'Night Bus',leadVoice:15,clipVoice:15,style:'House',bpm:124,kick:[1,5,9,13],snare:[5,13],hat:[3,7,11,15],bass:[[3,0],[7,0],[11,7],[15,10]],lead:[[1,12],[4,19],[7,15],[11,12],[14,19]],sample:[4,12],roots:[0,0,-5,-2],parts:['A','ABD','ABCD','AD'],
     tip:['从本机音乐里切一小段人声，放在第 4、12 步。四拍底鼓保持不变，让贝斯在底鼓之间出现。','Cut a short vocal from your music and trigger it on steps 4 and 12. Keep a four-on-the-floor kick and let the bass answer between kicks.']},
-  {title:'Paper Planes',style:'Breakbeat',bpm:104,kick:[1,4,8,11,15],snare:[5,13],hat:[1,3,6,7,9,11,14,16],bass:[[1,0],[4,12],[8,10],[11,7]],lead:[[2,19],[7,15],[10,12],[14,10]],sample:[1,7,15],roots:[0,3,0,-2],parts:['BD','AB','ABCD','D'],
-    tip:['录一声拍手或敲杯声，切掉前面的空白。第 1、7、15 步触发，最后把鼓和贝斯抽掉，只留下这段声音。','Trim the silence before a clap or glass tap. Trigger it on steps 1, 7 and 15. Drop the drums and bass at the end to expose the sample.']}
+  {title:'Paper Planes',clipVoice:8,style:'Breakbeat',bpm:104,kick:[1,4,8,11,15],snare:[5,13],hat:[1,3,6,7,9,11,14,16],bass:[[1,0],[4,12],[8,10],[11,7]],lead:[[2,19],[7,15],[10,12],[14,10]],sample:[1,7,15],roots:[0,3,0,-2],parts:['BD','AB','ABCD','D'],
+    tip:['录一声拍手或敲杯声，切掉前面的空白。第 1、7、15 步触发，最后把鼓和贝斯抽掉，只留下这段声音。','Trim the silence before a clap or glass tap. Trigger it on steps 1, 7 and 15. Drop the drums and bass at the end to expose the sample.']},
+  {title:'Low Orbit',style:'Trap',bpm:144,leadVoice:15,clipVoice:10,kick:[1,7,12,15],snare:[9],hat:[1,3,5,7,8,9,11,13,14,15,16],bass:[[1,0],[7,-5],[12,3],[15,7]],lead:[[1,19],[4,15],[7,12],[14,10]],sample:[4,12],roots:[0,0,-2,-5],parts:['C','ABC','ABCD','BC'],
+    tip:['军鼓只打第 3 拍，留出半速感。把镲从八分音符加密到最后四步，再用两声短促的人声回应。','Place the snare on beat 3 for a half-time feel. Double the hats on the last beat and answer with two vocal chops.']},
+  {title:'Palm Shade',style:'Dub',bpm:76,leadVoice:16,clipVoice:8,kick:[9],snare:[9],hat:[1,3,5,7,9,11,13,15],bass:[[1,0],[4,7],[7,10],[11,7],[14,5]],lead:[[3,12],[7,12],[11,12],[15,12]],sample:[6,16],roots:[0,0,5,3],parts:['B','ABC','ABCD','BD'],
+    tip:['让底鼓和军鼓一起落在第 3 拍，和弦只弹反拍。尾奏撤掉鼓组，用短促的敲击声接住贝斯。','Drop the kick and snare together on beat 3. Play short offbeat chords, then leave the bass and percussion alone in the outro.']},
+  {title:'Afterglow',style:'Synthwave',bpm:108,clipVoice:16,kick:[1,9],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[3,12],[5,0],[7,12],[9,0],[11,12],[13,0],[15,12]],lead:[[1,12],[3,15],[5,19],[7,22],[9,24],[11,22],[13,19],[15,15]],sample:[1],roots:[0,-4,3,-2],parts:['CD','AB','ABCD','C'],
+    tip:['贝斯在两个八度间交替，旋律先上行再折返。每小节第一拍铺一层长音，尾奏只留琶音。','Alternate bass octaves under a rising and falling arpeggio. Add a sustained sound on beat 1 and let the arpeggio finish alone.']},
+  {title:'Switchback',style:'Drum & Bass',bpm:172,leadVoice:15,clipVoice:9,kick:[1,11],snare:[5,13],hat:[1,3,4,7,9,11,12,15],bass:[[1,0],[6,3],[8,0],[11,-5],[14,7]],lead:[[3,19],[8,22],[12,15],[16,17]],sample:[2,6,10,14],roots:[0,0,3,-2],parts:['AD','AB','ABCD','AC'],
+    tip:['把第二声底鼓推迟到第 11 步，军鼓稳在第 5、13 步。加入短沙锤，听它如何填满镲之间的空隙。','Delay the second kick until step 11. Keep the snare on 5 and 13, then add a short shaker between the hats.']}
 ]
 const guideLinks=[
   ['EP Sample Tool','https://teenage.engineering/apps/ep-sample-tool'],
@@ -69,12 +77,12 @@ function excerpt(buffer,start,length){
   return copy
 }
 function project(index){
-  const own=index===3
+  const own=index===examples.length
   const ex=own?{title:t('当前节奏','My beat'),bpm:song.bpm,parts:['ABCD','ABCD','ABCD','ABCD'],sample:[1]}:examples[index]
   const mix=own?cloneSong(song):fresh()
   if(!own){
-    mix.bpm=ex.bpm;mix.banks[2]['1'].voice=index===1?15:14
-    mix.banks[3]['1']={voice:[16,15,8][index],pitch:0,amp:.52}
+    mix.bpm=ex.bpm;mix.banks[2]['1'].voice=ex.leadVoice??14
+    mix.banks[3]['1']={voice:ex.clipVoice,pitch:0,amp:.52}
     mix.level=[.82,.72,.53,.68];mix.send=[0,0,.22,.12]
   }
   return {index,own,ex,mix,parts:ex.parts.map(groups=>({groups,bars:own?1:4}))}
@@ -166,7 +174,7 @@ function showComposer(){
   const pr=projects[selection],ex=pr.ex
   const sectionNames=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
   clearPreview()
-  $('content').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
+  $('arranger').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
     '<div class="songName"><h2>'+ (pr.own?t('当前节奏','My beat'):ex.title)+'</h2><strong>'+ex.bpm+' BPM</strong></div>'+recipe(pr)+macGuide()+
     '<div class="sampleBox"><div class="sampleTop"><strong>'+t('01　截取本机音乐','01　Sample local music')+'</strong><button id="chooseClip">'+t('选音频文件','Choose audio')+'</button></div>'+
     '<input type="file" id="songFile" hidden accept="audio/*"><p id="sampleMsg"></p>'+
@@ -236,7 +244,7 @@ function showComposer(){
     $('status').textContent=t('正在合成…','Rendering…')
     try{
       const blob=trackBlob||await renderSong(pr)
-      if(token!==generation||!dialog.open)return
+      if(token!==generation||$('arranger').hidden)return
       trackBlob=blob
       if(save)downloadWav(blob,'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
       else playBlob(blob)
@@ -249,22 +257,31 @@ function showComposer(){
   $('exportWav').onclick=()=>output(true)
 }
 $('compose').onclick=()=>{
+  if(!$('arranger').hidden)return
   if(rec){toast(t('请先按 RECORD 结束录音','Press RECORD to finish recording first'));return}
   if(inspecting)setInspect(false)
   if(playing){stop();render()}
-  if(!projects.length)projects=[0,1,2,3].map(project)
+  if(!projects.length)projects=Array.from({length:examples.length+1},(_,i)=>project(i))
   else{
-    const previous=projects[3]
-    const next=project(3)
+    const previous=projects[examples.length]
+    const next=project(examples.length)
     // Refresh the source loop but keep the user's section settings and sample.
     Object.assign(previous,{ex:next.ex,mix:next.mix})
   }
-  dialog.classList.add('composer')
-  modal(t('编曲实例','Compose'),'')
+  document.querySelector('main').hidden=true
+  $('arranger').hidden=false
+  $(guided?'guide':'jam').classList.remove('active')
+  $('compose').classList.add('active')
   showComposer()
 }
-dialog.addEventListener('close',()=>{
-  if(dialog.classList.contains('composer')){
-    clearPreview();dialog.classList.remove('composer');$('content').replaceChildren()
-  }
-})
+function leaveComposer(){
+  if($('arranger').hidden)return false
+  clearPreview()
+  $('arranger').replaceChildren()
+  $('arranger').hidden=true
+  document.querySelector('main').hidden=false
+  $('compose').classList.remove('active')
+  $(guided?'guide':'jam').classList.add('active')
+  render()
+  return true
+}

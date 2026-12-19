@@ -92,7 +92,7 @@ h2{font-size:19px}
 #content button:not(.primary){width:100%;justify-content:flex-start;padding:13px 12px;gap:14px}
 #content button.selected{background:#fff0e7;color:#c43806}
 #content button svg{margin-left:auto}
-#content a{display:inline-flex;gap:6px;align-items:center;color:#c33909;margin-top:10px;text-decoration:none}
+#content a,.composer .links a{display:inline-flex;gap:6px;align-items:center;color:#c33909;margin-top:10px;text-decoration:none}
 #toast{pointer-events:none;position:fixed;bottom:23px;left:50%;transform:translate(-50%,10px);color:white;background:#21211ff5;border-radius:10px;box-shadow:0 3px 15px #0002;padding:10px 16px;opacity:0;transition:all .18s;white-space:nowrap;font-size:13px;max-width:95vw;overflow:hidden;text-overflow:ellipsis;z-index:10}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 kbd{display:inline-block;font:12px var(--mono);border:1px solid #ddd;border-bottom-width:2px;padding:2px 6px;border-radius:5px;background:#f7f7f4}
@@ -156,8 +156,8 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
 :lang(en) .primary{padding-inline:14px;gap:9px}
 :lang(en) #toast{white-space:normal;max-width:min(94vw,520px);width:max-content}
 :lang(en) #context{overflow-wrap:anywhere}
-@media(max-width:1000px) and (min-width:741px){
- nav{position:static;transform:none}
+@media(max-width:1100px) and (min-width:741px){
+ nav{position:static;transform:none}nav button{padding-inline:7px;gap:5px}
  .brand span{display:none}
  header{padding-inline:16px}
 }
@@ -178,11 +178,11 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
  :lang(en) .primary{font-size:13px;padding-inline:10px;gap:6px}
 }
 .side{min-width:0;width:100%;display:grid;gap:12px}
-#quick{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid #d1d3d4}
+#quick{display:grid;grid-template-columns:repeat(2,1fr);background:white;border:1px solid #d1d3d4}
 #quick button{height:43px;font-size:13px;border-radius:0}
 #quick button+button{border-left:1px solid #d1d3d4}
-#quick button[aria-pressed=true],#compose{color:white;background:#231f20}
-#quick #compose:hover{background:#cb400c}
+#quick button[aria-pressed=true]{color:white;background:#231f20}
+
 #controls .inspected{outline:.6cqw solid var(--orange);outline-offset:.6cqw}
 #keyIndex{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 #keyIndex button{border:1px solid #ccc;height:30px;font:11px var(--mono)}
@@ -201,17 +201,21 @@ dialog button:disabled{opacity:.45;cursor:default}
  #quick button{height:38px}
 }
 @media(max-width:740px){.side{max-width:440px}#quick button{height:38px;font-size:12px}}
-dialog.composer{width:min(680px,96vw);max-height:93dvh;padding:0 24px 22px}
-.composer .modalHead{position:sticky;top:0;background:white;z-index:2;padding:15px 0 10px;margin:0}
-.composer #content{font-size:13px}
-.composer #content p{line-height:1.55;margin:7px 0;overflow-wrap:anywhere}
-.composer #content button:not(.primary),.composer select{display:flex;justify-content:center;width:auto;gap:5px;border:1px solid #d1d3d4;padding:6px 9px;font-size:13px;background:#fff;min-height:32px}
-.composer #content button[hidden]{display:none}
-.composer #content button:not(.primary):hover{border-color:#ed531c}
-.composer #content button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}
-.songTabs,.clipActions,#bounce,.crop,.links,.sampleTop,.songName{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+main[hidden]{display:none}
+.composer{width:min(800px,96vw);margin:24px auto;padding:24px;background:white;border:1px solid #d1d3d4}
+.composer a{color:#c33909}
+@media(max-width:740px){nav{width:min(96vw,400px)}nav button{flex:1;padding:6px 2px;gap:4px;font-size:12px}}
+@media(max-width:350px){nav svg{display:none}}
+.songTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#arranger{font-size:13px}
+#arranger p{line-height:1.55;margin:7px 0;overflow-wrap:anywhere}
+#arranger button:not(.primary),.composer select{display:flex;justify-content:center;width:auto;gap:5px;border:1px solid #d1d3d4;padding:6px 9px;font-size:13px;background:#fff;min-height:32px}
+#arranger button[hidden]{display:none}
+#arranger button:not(.primary):hover{border-color:#ed531c}
+#arranger button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}
+.clipActions,#bounce,.crop,.links,.sampleTop,.songName{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .songTabs button,.clipActions button,#bounce button{flex:1;white-space:nowrap}
-.composer #content .songTabs [aria-pressed=true],#bounce #exportWav{background:#dc4811;border-color:#dc4811}
+#arranger .songTabs [aria-pressed=true],#bounce #exportWav{background:#dc4811;border-color:#dc4811}
 .songName,.sampleTop{justify-content:space-between}
 .songName{margin:14px 0 6px}.songName output,.songName h2+strong{font:12px var(--mono)}
 .composer details{border-top:1px solid var(--line);padding:8px 0}
@@ -228,8 +232,8 @@ summary{cursor:pointer;font-weight:600}
 #bounce{margin-top:13px}#status{padding-top:8px;color:#666}
 #mixPlayer{margin-top:8px;width:100%;height:40px}
 @media(max-width:550px){
- dialog.composer{padding-inline:12px}.songTabs{display:grid;grid-template-columns:1fr 1fr}
+ .composer{padding:12px;margin:12px auto}.songTabs{display:grid;grid-template-columns:1fr 1fr}
  #arrange{gap:3px;font-size:11px}#arrange small{font-size:9px}
- .composer #content button:not(.primary),#arrange select{font-size:11px;padding:5px 4px}
- .composer #content #bounce button{padding:10px 4px;font-size:12px}
+ #arranger button:not(.primary),#arrange select{font-size:11px;padding:5px 4px}
+ #arranger #bounce button{padding:10px 4px;font-size:12px}
 }

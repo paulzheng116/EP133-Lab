@@ -8,7 +8,7 @@
 <body>
 <header>
   <div class="brand"><b data-icon="AudioLines"></b>EP-133 <span>模拟器</span></div>
-  <nav><button id="guide"><i data-icon="BookOpen"></i>跟练课程</button><button id="jam"><i data-icon="SlidersHorizontal"></i>自由演奏</button></nav>
+  <nav><button id="guide"><i data-icon="BookOpen"></i>跟练课程</button><button id="jam"><i data-icon="SlidersHorizontal"></i>自由演奏</button><button id="compose"><i data-icon="ListMusic"></i>编曲实例</button></nav>
   <div class="tools"><div id="languages" role="group" aria-label="语言"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">EN</button></div><button id="midi"><i data-icon="Cable"></i><span>连接 MIDI</span></button><button id="shortcuts" aria-label="键盘快捷键" title="键盘快捷键" data-icon="Keyboard"></button><button id="help" aria-label="使用帮助" title="使用帮助" data-icon="CircleHelp"></button></div>
 </header>
 <main>
@@ -20,9 +20,10 @@
 </div>
 <div class="transport"><button id="toggle" aria-label="播放或停止"></button><div id="steps"></div><output id="readout"></output><div id="bpm"></div></div>
 </section>
-<div class="side"><div id="quick"><button id="inspect"></button><button id="resetBeat"></button><button id="compose"></button></div>
+<div class="side"><div id="quick"><button id="inspect"></button><button id="resetBeat"></button></div>
 <section class="panel" id="panel" aria-label="练习指导"></section></div>
 </main>
+<section class="composer" id="arranger" aria-labelledby="compose" hidden></section>
 <div id="toast" role="status"></div>
 <dialog><div class="modalHead"><h2></h2><button data-icon="X" aria-label="关闭"></button></div><div id="content"></div></dialog>
 <input hidden type="file" id="file" accept="audio/*">

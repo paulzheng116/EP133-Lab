@@ -29,7 +29,7 @@ Select **EN** in the upper right. You can switch languages mid-lesson without in
 
 ![Window Seat arrangement with group switches and bar counts](compose-en.png)
 
-- Open **Compose** to explore Lo-fi, House, or Breakbeat. Each track is synthesized locally. Select **View the 16-step recipe** to recreate it. **My beat** uses a snapshot of your loop from when you opened Compose.
+- Open **Compose** to explore Lo-fi, House, Breakbeat, Trap, Dub, Synthwave, or Drum & Bass. Each track is synthesized locally. Select **View the 16-step recipe** to recreate it. **My beat** uses a snapshot of your loop from when you opened Compose.
 - Choose an audio file you have permission to use (up to 50 MB). Set a start time and duration in seconds, up to 15 seconds. Preview the clip, save it as a WAV, or assign it to D1 in the arrangement copy. Your original loop stays intact.
 - Choose active groups and bar counts for each section. Export a stereo 44.1 kHz, 16-bit PCM WAV with a 1.5-second fade at the end. Save before refreshing.
 - The Mac hardware guide covers USB, 3.5 mm and file transfers, scene arrangement, and QuickTime recording. The app cannot automatically capture system audio, read hardware projects, or erase your EP–133.

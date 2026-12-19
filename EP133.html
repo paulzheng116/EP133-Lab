@@ -97,7 +97,7 @@ h2{font-size:19px}
 #content button:not(.primary){width:100%;justify-content:flex-start;padding:13px 12px;gap:14px}
 #content button.selected{background:#fff0e7;color:#c43806}
 #content button svg{margin-left:auto}
-#content a{display:inline-flex;gap:6px;align-items:center;color:#c33909;margin-top:10px;text-decoration:none}
+#content a,.composer .links a{display:inline-flex;gap:6px;align-items:center;color:#c33909;margin-top:10px;text-decoration:none}
 #toast{pointer-events:none;position:fixed;bottom:23px;left:50%;transform:translate(-50%,10px);color:white;background:#21211ff5;border-radius:10px;box-shadow:0 3px 15px #0002;padding:10px 16px;opacity:0;transition:all .18s;white-space:nowrap;font-size:13px;max-width:95vw;overflow:hidden;text-overflow:ellipsis;z-index:10}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 kbd{display:inline-block;font:12px var(--mono);border:1px solid #ddd;border-bottom-width:2px;padding:2px 6px;border-radius:5px;background:#f7f7f4}
@@ -161,8 +161,8 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
 :lang(en) .primary{padding-inline:14px;gap:9px}
 :lang(en) #toast{white-space:normal;max-width:min(94vw,520px);width:max-content}
 :lang(en) #context{overflow-wrap:anywhere}
-@media(max-width:1000px) and (min-width:741px){
- nav{position:static;transform:none}
+@media(max-width:1100px) and (min-width:741px){
+ nav{position:static;transform:none}nav button{padding-inline:7px;gap:5px}
  .brand span{display:none}
  header{padding-inline:16px}
 }
@@ -183,11 +183,11 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
  :lang(en) .primary{font-size:13px;padding-inline:10px;gap:6px}
 }
 .side{min-width:0;width:100%;display:grid;gap:12px}
-#quick{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid #d1d3d4}
+#quick{display:grid;grid-template-columns:repeat(2,1fr);background:white;border:1px solid #d1d3d4}
 #quick button{height:43px;font-size:13px;border-radius:0}
 #quick button+button{border-left:1px solid #d1d3d4}
-#quick button[aria-pressed=true],#compose{color:white;background:#231f20}
-#quick #compose:hover{background:#cb400c}
+#quick button[aria-pressed=true]{color:white;background:#231f20}
+
 #controls .inspected{outline:.6cqw solid var(--orange);outline-offset:.6cqw}
 #keyIndex{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 #keyIndex button{border:1px solid #ccc;height:30px;font:11px var(--mono)}
@@ -206,17 +206,21 @@ dialog button:disabled{opacity:.45;cursor:default}
  #quick button{height:38px}
 }
 @media(max-width:740px){.side{max-width:440px}#quick button{height:38px;font-size:12px}}
-dialog.composer{width:min(680px,96vw);max-height:93dvh;padding:0 24px 22px}
-.composer .modalHead{position:sticky;top:0;background:white;z-index:2;padding:15px 0 10px;margin:0}
-.composer #content{font-size:13px}
-.composer #content p{line-height:1.55;margin:7px 0;overflow-wrap:anywhere}
-.composer #content button:not(.primary),.composer select{display:flex;justify-content:center;width:auto;gap:5px;border:1px solid #d1d3d4;padding:6px 9px;font-size:13px;background:#fff;min-height:32px}
-.composer #content button[hidden]{display:none}
-.composer #content button:not(.primary):hover{border-color:#ed531c}
-.composer #content button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}
-.songTabs,.clipActions,#bounce,.crop,.links,.sampleTop,.songName{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+main[hidden]{display:none}
+.composer{width:min(800px,96vw);margin:24px auto;padding:24px;background:white;border:1px solid #d1d3d4}
+.composer a{color:#c33909}
+@media(max-width:740px){nav{width:min(96vw,400px)}nav button{flex:1;padding:6px 2px;gap:4px;font-size:12px}}
+@media(max-width:350px){nav svg{display:none}}
+.songTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#arranger{font-size:13px}
+#arranger p{line-height:1.55;margin:7px 0;overflow-wrap:anywhere}
+#arranger button:not(.primary),.composer select{display:flex;justify-content:center;width:auto;gap:5px;border:1px solid #d1d3d4;padding:6px 9px;font-size:13px;background:#fff;min-height:32px}
+#arranger button[hidden]{display:none}
+#arranger button:not(.primary):hover{border-color:#ed531c}
+#arranger button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}
+.clipActions,#bounce,.crop,.links,.sampleTop,.songName{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .songTabs button,.clipActions button,#bounce button{flex:1;white-space:nowrap}
-.composer #content .songTabs [aria-pressed=true],#bounce #exportWav{background:#dc4811;border-color:#dc4811}
+#arranger .songTabs [aria-pressed=true],#bounce #exportWav{background:#dc4811;border-color:#dc4811}
 .songName,.sampleTop{justify-content:space-between}
 .songName{margin:14px 0 6px}.songName output,.songName h2+strong{font:12px var(--mono)}
 .composer details{border-top:1px solid var(--line);padding:8px 0}
@@ -233,17 +237,17 @@ summary{cursor:pointer;font-weight:600}
 #bounce{margin-top:13px}#status{padding-top:8px;color:#666}
 #mixPlayer{margin-top:8px;width:100%;height:40px}
 @media(max-width:550px){
- dialog.composer{padding-inline:12px}.songTabs{display:grid;grid-template-columns:1fr 1fr}
+ .composer{padding:12px;margin:12px auto}.songTabs{display:grid;grid-template-columns:1fr 1fr}
  #arrange{gap:3px;font-size:11px}#arrange small{font-size:9px}
- .composer #content button:not(.primary),#arrange select{font-size:11px;padding:5px 4px}
- .composer #content #bounce button{padding:10px 4px;font-size:12px}
+ #arranger button:not(.primary),#arrange select{font-size:11px;padding:5px 4px}
+ #arranger #bounce button{padding:10px 4px;font-size:12px}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><b data-icon="AudioLines"></b>EP-133 <span>模拟器</span></div>
-  <nav><button id="guide"><i data-icon="BookOpen"></i>跟练课程</button><button id="jam"><i data-icon="SlidersHorizontal"></i>自由演奏</button></nav>
+  <nav><button id="guide"><i data-icon="BookOpen"></i>跟练课程</button><button id="jam"><i data-icon="SlidersHorizontal"></i>自由演奏</button><button id="compose"><i data-icon="ListMusic"></i>编曲实例</button></nav>
   <div class="tools"><div id="languages" role="group" aria-label="语言"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">EN</button></div><button id="midi"><i data-icon="Cable"></i><span>连接 MIDI</span></button><button id="shortcuts" aria-label="键盘快捷键" title="键盘快捷键" data-icon="Keyboard"></button><button id="help" aria-label="使用帮助" title="使用帮助" data-icon="CircleHelp"></button></div>
 </header>
 <main>
@@ -255,9 +259,10 @@ summary{cursor:pointer;font-weight:600}
 </div>
 <div class="transport"><button id="toggle" aria-label="播放或停止"></button><div id="steps"></div><output id="readout"></output><div id="bpm"></div></div>
 </section>
-<div class="side"><div id="quick"><button id="inspect"></button><button id="resetBeat"></button><button id="compose"></button></div>
+<div class="side"><div id="quick"><button id="inspect"></button><button id="resetBeat"></button></div>
 <section class="panel" id="panel" aria-label="练习指导"></section></div>
 </main>
+<section class="composer" id="arranger" aria-labelledby="compose" hidden></section>
 <div id="toast" role="status"></div>
 <dialog><div class="modalHead"><h2></h2><button data-icon="X" aria-label="关闭"></button></div><div id="content"></div></dialog>
 <input hidden type="file" id="file" accept="audio/*">
@@ -1042,8 +1047,9 @@ function updateJam(){
   $('context').textContent=bankNames[group]+' · '+pad+'  /  '+labelFor(selected())
   $('undo').disabled=!backups.has(song)
 }
-$('jam').onclick=openJam
+$('jam').onclick=()=>{leaveComposer();openJam()}
 $('guide').onclick=()=>{
+  if(leaveComposer()&&guided)return
   if(guided)return catalog()
   guided=true;song=lessonSong
   // Restart an unfinished exercise so mode and transport match its first task.
@@ -1078,7 +1084,7 @@ let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
   if(inspecting&&e.key==='Escape'&&!dialog.open){setInspect(false);return}
-  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
+  if(!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
   if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return
   if(e.key==='Escape'){
     if(playing||rec){
@@ -1112,7 +1118,7 @@ function detach(){
   updateMidiLabel()
 }
 function onMidi({data:[status,note,velocity]}){
-  if(inspecting||dialog.open||(status&240)!==144||!velocity)return
+  if(inspecting||!$('arranger').hidden||dialog.open||(status&240)!==144||!velocity)return
   if(note<36||note>83){toast(t('收到音符 '+note+' · 练习映射为 36–83','Note '+note+' is outside the 36–83 range.'));return}
   const g=Math.floor((note-36)/12)
   if(g!==group&&!keys){
@@ -1180,6 +1186,7 @@ for(const code of ['zh','en'])$(code).onclick=()=>{
   if(inspecting)showControl(focusControl)
   else if(guided){showLesson();render()}
   else showJam()
+  if(!$('arranger').hidden)showComposer()
 }
 localize()
 loadLesson(0)
@@ -1192,7 +1199,7 @@ function toolsText(){
   $('inspect').textContent=inspecting?t('退出说明','Exit guide'):t('按键说明','Controls')
   $('inspect').setAttribute('aria-pressed',inspecting)
   $('resetBeat').textContent=t('重置节奏','Reset beat')
-  $('compose').textContent=t('编曲实例','Compose')
+  $('compose').lastChild.textContent=t('编曲实例','Compose')
 }
 function controlInfo(id){
   if(pads.includes(id)){
@@ -1316,12 +1323,20 @@ toolsText()
 <script>
 // This workspace is separate from both the lesson and Free play loops.
 const examples=[
-  {title:'Window Seat',style:'Lo-fi',bpm:84,kick:[1,7,11],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[7,7],[11,3]],lead:[[3,12],[6,15],[10,19],[15,10]],sample:[1,9],roots:[0,-2,-5,-2],parts:['CD','ABD','ABCD','CD'],
+  {title:'Window Seat',clipVoice:16,style:'Lo-fi',bpm:84,kick:[1,7,11],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[7,7],[11,3]],lead:[[3,12],[6,15],[10,19],[15,10]],sample:[1,9],roots:[0,-2,-5,-2],parts:['CD','ABD','ABCD','CD'],
     tip:['截取一声短钢琴和弦，放在每小节第 1 和第 3 拍。听鼓和贝斯先后进入，尾奏只留旋律和采样。','Trim a short piano chord. Play it on beats 1 and 3. Bring in drums and bass, then leave just the melody and sample for the outro.']},
-  {title:'Night Bus',style:'House',bpm:124,kick:[1,5,9,13],snare:[5,13],hat:[3,7,11,15],bass:[[3,0],[7,0],[11,7],[15,10]],lead:[[1,12],[4,19],[7,15],[11,12],[14,19]],sample:[4,12],roots:[0,0,-5,-2],parts:['A','ABD','ABCD','AD'],
+  {title:'Night Bus',leadVoice:15,clipVoice:15,style:'House',bpm:124,kick:[1,5,9,13],snare:[5,13],hat:[3,7,11,15],bass:[[3,0],[7,0],[11,7],[15,10]],lead:[[1,12],[4,19],[7,15],[11,12],[14,19]],sample:[4,12],roots:[0,0,-5,-2],parts:['A','ABD','ABCD','AD'],
     tip:['从本机音乐里切一小段人声，放在第 4、12 步。四拍底鼓保持不变，让贝斯在底鼓之间出现。','Cut a short vocal from your music and trigger it on steps 4 and 12. Keep a four-on-the-floor kick and let the bass answer between kicks.']},
-  {title:'Paper Planes',style:'Breakbeat',bpm:104,kick:[1,4,8,11,15],snare:[5,13],hat:[1,3,6,7,9,11,14,16],bass:[[1,0],[4,12],[8,10],[11,7]],lead:[[2,19],[7,15],[10,12],[14,10]],sample:[1,7,15],roots:[0,3,0,-2],parts:['BD','AB','ABCD','D'],
-    tip:['录一声拍手或敲杯声，切掉前面的空白。第 1、7、15 步触发，最后把鼓和贝斯抽掉，只留下这段声音。','Trim the silence before a clap or glass tap. Trigger it on steps 1, 7 and 15. Drop the drums and bass at the end to expose the sample.']}
+  {title:'Paper Planes',clipVoice:8,style:'Breakbeat',bpm:104,kick:[1,4,8,11,15],snare:[5,13],hat:[1,3,6,7,9,11,14,16],bass:[[1,0],[4,12],[8,10],[11,7]],lead:[[2,19],[7,15],[10,12],[14,10]],sample:[1,7,15],roots:[0,3,0,-2],parts:['BD','AB','ABCD','D'],
+    tip:['录一声拍手或敲杯声，切掉前面的空白。第 1、7、15 步触发，最后把鼓和贝斯抽掉，只留下这段声音。','Trim the silence before a clap or glass tap. Trigger it on steps 1, 7 and 15. Drop the drums and bass at the end to expose the sample.']},
+  {title:'Low Orbit',style:'Trap',bpm:144,leadVoice:15,clipVoice:10,kick:[1,7,12,15],snare:[9],hat:[1,3,5,7,8,9,11,13,14,15,16],bass:[[1,0],[7,-5],[12,3],[15,7]],lead:[[1,19],[4,15],[7,12],[14,10]],sample:[4,12],roots:[0,0,-2,-5],parts:['C','ABC','ABCD','BC'],
+    tip:['军鼓只打第 3 拍，留出半速感。把镲从八分音符加密到最后四步，再用两声短促的人声回应。','Place the snare on beat 3 for a half-time feel. Double the hats on the last beat and answer with two vocal chops.']},
+  {title:'Palm Shade',style:'Dub',bpm:76,leadVoice:16,clipVoice:8,kick:[9],snare:[9],hat:[1,3,5,7,9,11,13,15],bass:[[1,0],[4,7],[7,10],[11,7],[14,5]],lead:[[3,12],[7,12],[11,12],[15,12]],sample:[6,16],roots:[0,0,5,3],parts:['B','ABC','ABCD','BD'],
+    tip:['让底鼓和军鼓一起落在第 3 拍，和弦只弹反拍。尾奏撤掉鼓组，用短促的敲击声接住贝斯。','Drop the kick and snare together on beat 3. Play short offbeat chords, then leave the bass and percussion alone in the outro.']},
+  {title:'Afterglow',style:'Synthwave',bpm:108,clipVoice:16,kick:[1,9],snare:[5,13],hat:[3,7,11,15],bass:[[1,0],[3,12],[5,0],[7,12],[9,0],[11,12],[13,0],[15,12]],lead:[[1,12],[3,15],[5,19],[7,22],[9,24],[11,22],[13,19],[15,15]],sample:[1],roots:[0,-4,3,-2],parts:['CD','AB','ABCD','C'],
+    tip:['贝斯在两个八度间交替，旋律先上行再折返。每小节第一拍铺一层长音，尾奏只留琶音。','Alternate bass octaves under a rising and falling arpeggio. Add a sustained sound on beat 1 and let the arpeggio finish alone.']},
+  {title:'Switchback',style:'Drum & Bass',bpm:172,leadVoice:15,clipVoice:9,kick:[1,11],snare:[5,13],hat:[1,3,4,7,9,11,12,15],bass:[[1,0],[6,3],[8,0],[11,-5],[14,7]],lead:[[3,19],[8,22],[12,15],[16,17]],sample:[2,6,10,14],roots:[0,0,3,-2],parts:['AD','AB','ABCD','AC'],
+    tip:['把第二声底鼓推迟到第 11 步，军鼓稳在第 5、13 步。加入短沙锤，听它如何填满镲之间的空隙。','Delay the second kick until step 11. Keep the snare on 5 and 13, then add a short shaker between the hats.']}
 ]
 const guideLinks=[
   ['EP Sample Tool','https://teenage.engineering/apps/ep-sample-tool'],
@@ -1385,12 +1400,12 @@ function excerpt(buffer,start,length){
   return copy
 }
 function project(index){
-  const own=index===3
+  const own=index===examples.length
   const ex=own?{title:t('当前节奏','My beat'),bpm:song.bpm,parts:['ABCD','ABCD','ABCD','ABCD'],sample:[1]}:examples[index]
   const mix=own?cloneSong(song):fresh()
   if(!own){
-    mix.bpm=ex.bpm;mix.banks[2]['1'].voice=index===1?15:14
-    mix.banks[3]['1']={voice:[16,15,8][index],pitch:0,amp:.52}
+    mix.bpm=ex.bpm;mix.banks[2]['1'].voice=ex.leadVoice??14
+    mix.banks[3]['1']={voice:ex.clipVoice,pitch:0,amp:.52}
     mix.level=[.82,.72,.53,.68];mix.send=[0,0,.22,.12]
   }
   return {index,own,ex,mix,parts:ex.parts.map(groups=>({groups,bars:own?1:4}))}
@@ -1482,7 +1497,7 @@ function showComposer(){
   const pr=projects[selection],ex=pr.ex
   const sectionNames=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
   clearPreview()
-  $('content').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
+  $('arranger').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
     '<div class="songName"><h2>'+ (pr.own?t('当前节奏','My beat'):ex.title)+'</h2><strong>'+ex.bpm+' BPM</strong></div>'+recipe(pr)+macGuide()+
     '<div class="sampleBox"><div class="sampleTop"><strong>'+t('01　截取本机音乐','01　Sample local music')+'</strong><button id="chooseClip">'+t('选音频文件','Choose audio')+'</button></div>'+
     '<input type="file" id="songFile" hidden accept="audio/*"><p id="sampleMsg"></p>'+
@@ -1552,7 +1567,7 @@ function showComposer(){
     $('status').textContent=t('正在合成…','Rendering…')
     try{
       const blob=trackBlob||await renderSong(pr)
-      if(token!==generation||!dialog.open)return
+      if(token!==generation||$('arranger').hidden)return
       trackBlob=blob
       if(save)downloadWav(blob,'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
       else playBlob(blob)
@@ -1565,25 +1580,34 @@ function showComposer(){
   $('exportWav').onclick=()=>output(true)
 }
 $('compose').onclick=()=>{
+  if(!$('arranger').hidden)return
   if(rec){toast(t('请先按 RECORD 结束录音','Press RECORD to finish recording first'));return}
   if(inspecting)setInspect(false)
   if(playing){stop();render()}
-  if(!projects.length)projects=[0,1,2,3].map(project)
+  if(!projects.length)projects=Array.from({length:examples.length+1},(_,i)=>project(i))
   else{
-    const previous=projects[3]
-    const next=project(3)
+    const previous=projects[examples.length]
+    const next=project(examples.length)
     // Refresh the source loop but keep the user's section settings and sample.
     Object.assign(previous,{ex:next.ex,mix:next.mix})
   }
-  dialog.classList.add('composer')
-  modal(t('编曲实例','Compose'),'')
+  document.querySelector('main').hidden=true
+  $('arranger').hidden=false
+  $(guided?'guide':'jam').classList.remove('active')
+  $('compose').classList.add('active')
   showComposer()
 }
-dialog.addEventListener('close',()=>{
-  if(dialog.classList.contains('composer')){
-    clearPreview();dialog.classList.remove('composer');$('content').replaceChildren()
-  }
-})
+function leaveComposer(){
+  if($('arranger').hidden)return false
+  clearPreview()
+  $('arranger').replaceChildren()
+  $('arranger').hidden=true
+  document.querySelector('main').hidden=false
+  $('compose').classList.remove('active')
+  $(guided?'guide':'jam').classList.add('active')
+  render()
+  return true
+}
 
 </script>
 <!--
