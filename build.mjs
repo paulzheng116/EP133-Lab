@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8')
 const html=read('index.html')
+ .replace('src="brand.svg"',()=> 'src="data:image/svg+xml;base64,'+Buffer.from(read('brand.svg')).toString('base64')+'"')
  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
  .replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>'<script>\n'+read(file)+'\n</script>')
  .replace('</body>',()=> '<!--\n'+read('icons-license.txt')+'\n-->\n</body>')

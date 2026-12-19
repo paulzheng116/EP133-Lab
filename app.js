@@ -537,7 +537,6 @@ function localize(){
   lessons=t(zhLessons,englishLessons)
   document.documentElement.lang=t('zh-CN','en')
   document.title=t('EP-133 模拟器','EP-133 Simulator')+' · K.O. II'
-  document.querySelector('.brand span').textContent=t('模拟器','Simulator')
   $('guide').lastChild.textContent=t('跟练课程','Lessons')
   $('jam').lastChild.textContent=t('自由演奏','Free play')
   $('languages').setAttribute('aria-label',t('语言','Language'))
