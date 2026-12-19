@@ -1,10 +1,16 @@
 # EP–133 练习室
 
-双击 EP133.html 即可离线使用，无需安装依赖。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
+**简体中文** · [English](README.en.md)　|　[▶ 在线体验](https://paulzheng116.github.io/EP133-Lab/)
+
+在浏览器里跟着橙色提示敲出第一段节奏，再把循环编成一首短曲，导出 WAV。无需连接 EP–133。
+
+[![跟练课程，认识打击垫](preview.png)](https://paulzheng116.github.io/EP133-Lab/)
+
+## 快速开始
+
+打开[在线练习室](https://paulzheng116.github.io/EP133-Lab/)，或[下载项目](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip)解压后双击 `EP133.html` 离线使用。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
 
 右上角选择「中文」或「EN」。切换语言保留当前练习、循环和播放状态。浏览器允许本地存储时会记住语言。
-
-Choose **EN** in the upper right for English. You can switch languages mid-lesson or while a loop plays. Open **On device** for steps to follow on the physical EP-133.
 
 ## 练习方式
 
@@ -13,6 +19,19 @@ Choose **EN** in the upper right for English. You can switch languages mid-lesso
 - 旋钮可上下拖动或使用滚轮。自由演奏右侧的十六格用于编辑所选垫，底部的十六格显示整段循环。
 - 自由演奏首次打开时带入当前课堂循环。之后可以用「载入课堂循环」重新载入。清空、载入示范或课堂循环前会自动保留一份临时备份。切换课程会重置课堂循环，刷新会丢失所有音频和循环。课程完成标记尝试存储在当前浏览器中。
 - MIDI 为可选的只读输入。点击「连接 MIDI」后才请求浏览器权限。只处理 EP-133 的 Note On，按 36–83 映射四组。真机音符输出需要另行配置。不会读取设备的音色、项目、模式或功能键，也不会发送 MIDI。无需连接即可练习。
+
+## 按键说明与重置
+
+- 「按键说明 / Controls」进入只读模式。面板和索引里的 34 个控件都能点。按 Esc 或退出说明回到之前的练习。
+- 「重置节奏 / Reset beat」选择当前垫、当前组或全部组，立即清除该范围的网页循环音符。用同一菜单恢复最近一次备份。跟练和自由演奏的循环彼此独立。重置课堂音符会让本课提示回到第一步。
+
+## 编曲与导出
+
+![编曲实例，Window Seat 的分段与分组设置](compose.png)
+
+- 「编曲实例 / Compose」提供 Lo-fi、House、Breakbeat 和当前节奏。三个示例均为本地合成的短曲，打开「查看 16 步谱例」可以跟着重建。切换到「当前节奏」时以打开编曲窗口时的网页循环为准。
+- 选择有使用权的 Mac 音频（最多 50 MB），按秒设置起点和长度（最多 15 秒）。可以试听、保存采样 WAV，或放到编曲副本的 D1。更换 D1 不会改动原循环。每段分别开关组并选小节数。导出立体声 44.1 kHz / 16-bit PCM WAV，末尾留出 1.5 秒淡出。刷新页面前请先保存。
+- 点击「真机教程」查看 USB、3.5 mm 和文件传样路线，以及场景编排和 QuickTime 录音方法。网页不会自动抓取系统声音、读取真机项目或替你清空 EP-133。
 
 ## 模拟范围
 
@@ -28,15 +47,7 @@ Choose **EN** in the upper right for English. You can switch languages mid-lesso
 
 直接编辑 index.html、style.css、audio.js、lessons.js、english.js、app.js。在本目录运行 `node build.mjs` 即可重新打包 EP133.html。
 
-## 按键说明、重置和编曲
-
-- 「按键说明 / Controls」进入只读模式。面板和索引里的 34 个控件都能点。按 Esc 或退出说明回到之前的练习。
-- 「重置节奏 / Reset beat」选择当前垫、当前组或全部组，立即清除该范围的网页循环音符。用同一菜单恢复最近一次备份。跟练和自由演奏的循环彼此独立。重置课堂音符会让本课提示回到第一步。
-- 「编曲实例 / Compose」提供 Lo-fi、House、Breakbeat 和当前节奏。三个示例均为本地合成的短曲，打开「查看 16 步谱例」可以跟着重建。切换到「当前节奏」时以打开编曲窗口时的网页循环为准。
-- 选择有使用权的 Mac 音频（最多 50 MB），按秒设置起点和长度（最多 15 秒）。可以试听、保存采样 WAV，或放到编曲副本的 D1。更换 D1 不会改动原循环。每段分别开关组并选小节数。导出立体声 44.1 kHz / 16-bit PCM WAV，末尾留出 1.5 秒淡出。刷新页面前请先保存。
-- 点击「真机教程」查看 USB、3.5 mm 和文件传样路线，以及场景编排和 QuickTime 录音方法。网页不会自动抓取系统声音、读取真机项目或替你清空 EP-133。
-
-Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-and-record) / [USB sampling](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [Song mode](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
+真机参考 · [清除音符](https://teenage.engineering/guides/ep-133/play-and-record) / [USB 采样](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [歌曲模式](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
 
 ## 开源许可 / License
 
@@ -44,5 +55,3 @@ Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-an
 
 - MIT 许可不涵盖 teenage engineering 的面板图，包括 `panel.svg`、HTML 内嵌副本和截图中的面板。根据[官方条款](https://teenage.engineering/terms-of-service)，商业使用官方素材须取得书面授权。
 - Lucide 图标遵循[原许可](icons-license.txt)。
-
-The original code is licensed under the [MIT License](LICENSE). This is an unofficial, non-commercial practice tool unaffiliated with teenage engineering. The MIT license excludes teenage engineering’s panel artwork, including copies embedded in HTML and screenshots. Commercial use of that artwork requires written authorization under [their terms](https://teenage.engineering/terms-of-service). Lucide icons retain [their own licenses](icons-license.txt).
