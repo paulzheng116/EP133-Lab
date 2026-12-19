@@ -1,4 +1,4 @@
-# EP–133 Practice Room
+# EP-133 Simulator
 
 [简体中文](README.md) · **English**　|　[▶ Try it online](https://paulzheng116.github.io/EP133-Lab/)
 
@@ -8,7 +8,7 @@ Follow the orange prompts to tap out your first beat, arrange a loop into a shor
 
 ## Quick start
 
-[Open the practice room](https://paulzheng116.github.io/EP133-Lab/) or [download the ZIP](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip), extract it, and double-click `EP133.html` to play offline. Desktop Chrome is recommended. Click a pad to enable sound.
+[Open the simulator](https://paulzheng116.github.io/EP133-Lab/) or [download the ZIP](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip), extract it, and double-click `EP133.html` to play offline. Desktop Chrome is recommended. Click a pad to enable sound.
 
 Select **EN** in the upper right. You can switch languages mid-lesson without interrupting playback or losing your loop. The browser remembers your choice when local storage is available. Open **Lessons** and follow the orange prompts. Select **On device** for the corresponding hardware steps.
 

@@ -1,4 +1,4 @@
-# EP–133 练习室
+# EP-133 模拟器
 
 **简体中文** · [English](README.en.md)　|　[▶ 在线体验](https://paulzheng116.github.io/EP133-Lab/)
 
@@ -8,7 +8,7 @@
 
 ## 快速开始
 
-打开[在线练习室](https://paulzheng116.github.io/EP133-Lab/)，或[下载项目](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip)解压后双击 `EP133.html` 离线使用。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
+打开[在线模拟器](https://paulzheng116.github.io/EP133-Lab/)，或[下载项目](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip)解压后双击 `EP133.html` 离线使用。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
 
 右上角选择「中文」或「EN」。切换语言保留当前练习、循环和播放状态。浏览器允许本地存储时会记住语言。
 

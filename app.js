@@ -454,7 +454,7 @@ $('shortcuts').onclick=()=>modal(t('键盘与鼠标','Keyboard and mouse'),
   '<p>'+t('<kbd>空格</kbd> 播放或停止　<kbd>R</kbd> 录音<br><kbd>S</kbd> 声音　<kbd>M</kbd> 主界面　<kbd>T</kbd> 速度<br><kbd>K</kbd> 琴键　<kbd>−</kbd> <kbd>+</kbd> 前后调整','<kbd>Space</kbd> Play or stop　<kbd>R</kbd> Record<br><kbd>S</kbd> Sound　<kbd>M</kbd> Main　<kbd>T</kbd> Tempo<br><kbd>K</kbd> Keys　<kbd>−</kbd> <kbd>+</kbd> Adjust or step')+'</p>'+
   '<p>'+t('上下拖动旋钮或滚动鼠标滚轮调节。按 Esc 停止播放并重置未完成的跟练。逐步录音时按住 R 再敲垫，或依次点击 RECORD 和打击垫。','Drag a knob vertically or use the mouse wheel. Esc stops playback and resets an unfinished exercise. To record a step, hold R and tap a pad, or click RECORD followed by a pad.')+'</p>')
 const docs=()=>'<a href="https://teenage.engineering/guides/ep-133/get-started" target="_blank" rel="noreferrer">'+t('打开官方入门指南','Official getting started guide')+' '+icon('ExternalLink')+'</a>'
-$('help').onclick=()=>modal(t('EP–133 练习室','EP–133 Practice room'),
+$('help').onclick=()=>modal(t('EP-133 模拟器','EP-133 Simulator'),
   '<p>'+t('按橙色光圈提示练习，选「课程目录」可以跳课。点「自由演奏」试试自己做一段，或载入刚录好的课堂循环。','Follow the orange outline. Choose Lessons to jump to a different exercise. In Free play you can make your own beat or load your lesson loop.')+'</p>'+
   '<p>'+t('面板图来自 ','Panel illustration from the ')+'<a href="https://teenage.engineering/guides/ep-133" target="_blank" rel="noreferrer">'+t('teenage engineering 官方指南','teenage engineering guide')+'</a>'+t('。','.')+'</p>'+
   '<p>'+t('这是非官方教学模拟器。音色由浏览器合成，界面、音色编号和声音可能与真机不同。模拟单小节 4/4 循环，实时录音按十六分音符量化。','This unofficial simulator synthesizes sounds in your browser. Controls, sample numbers and sounds can differ from the EP-133. The loop is one bar of 4/4. Live notes snap to sixteenth notes.')+'</p>'+
@@ -509,7 +509,7 @@ function onMidi({data:[status,note,velocity]}){
 $('midi').onclick=async()=>{
   if(midiPort){detach();toast(t('已停止监听 MIDI','MIDI input disconnected'));return}
   audio.start()
-  if(!navigator.requestMIDIAccess)return modal(t('此浏览器没有 MIDI 接口','MIDI unavailable in this browser'),'<p>'+t('请用桌面版 Chrome 打开练习室，或继续用鼠标和电脑键盘练习。','Open the simulator in desktop Chrome or keep playing with your mouse and keyboard.')+'</p>')
+  if(!navigator.requestMIDIAccess)return modal(t('此浏览器没有 MIDI 接口','MIDI unavailable in this browser'),'<p>'+t('请用桌面版 Chrome 打开模拟器，或继续用鼠标和电脑键盘练习。','Open the simulator in desktop Chrome or keep playing with your mouse and keyboard.')+'</p>')
   try{
     access=await navigator.requestMIDIAccess({sysex:false})
     const input=[...access.inputs.values()].find(p=>/ep.?133|k\.o\.\s*ii/i.test(p.name))
@@ -535,8 +535,8 @@ function describe(el,text){
 function localize(){
   lessons=t(zhLessons,englishLessons)
   document.documentElement.lang=t('zh-CN','en')
-  document.title=t('EP–133 练习室','EP–133 Practice room')+' · K.O. II'
-  document.querySelector('.brand span').textContent=t('练习室','Practice room')
+  document.title=t('EP-133 模拟器','EP-133 Simulator')+' · K.O. II'
+  document.querySelector('.brand span').textContent=t('模拟器','Simulator')
   $('guide').lastChild.textContent=t('跟练课程','Lessons')
   $('jam').lastChild.textContent=t('自由演奏','Free play')
   $('languages').setAttribute('aria-label',t('语言','Language'))
