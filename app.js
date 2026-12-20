@@ -532,7 +532,7 @@ let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
   if(inspecting&&e.key==='Escape'&&!dialog.open){setInspect(false);return}
-  if(!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
+  if(e.target.id==='github'||!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
   if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return
   if(e.key==='Escape'){
     if(playing||rec){
@@ -610,6 +610,7 @@ function localize(){
   $('languages').setAttribute('aria-label',t('语言','Language'))
   for(const code of ['zh','en'])$(code).setAttribute('aria-pressed',code===language)
   describe($('shortcuts'),t('键盘快捷键','Keyboard shortcuts'))
+  describe($('github'),t('GitHub 项目源码','Source on GitHub'))
   describe($('help'),t('使用帮助','Help'))
   describe($('toggle'),t('播放或停止','Play or stop'))
   $('panel').setAttribute('aria-label',t('练习指导','Practice instructions'))
