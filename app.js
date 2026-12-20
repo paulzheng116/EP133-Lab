@@ -526,7 +526,8 @@ $('help').onclick=()=>modal(t('EP-133 模拟器','EP-133 Simulator'),
   '<p>'+t('面板图来自 ','Panel illustration from the ')+'<a href="https://teenage.engineering/guides/ep-133" target="_blank" rel="noreferrer">'+t('teenage engineering 官方指南','teenage engineering guide')+'</a>'+t('。','.')+'</p>'+
   '<p>'+t('这是非官方教学模拟器。音色由浏览器合成，界面、音色编号和声音可能与真机不同。模拟单小节 4/4 循环，实时录音按十六分音符量化。','This unofficial simulator synthesizes sounds in your browser. Controls, sample numbers and sounds can differ from the EP-133. The loop is one bar of 4/4. Live notes snap to sixteenth notes.')+'</p>'+
   '<p>'+t('简化功能包括 SAMPLE 本地导入、FX 延迟、SHIFT + MAIN 临时备份、ERASE 按垫清除和 TIMING 步进间隔。未模拟固件、项目管理、切片、麦克风录音或完整组合键。','SAMPLE imports audio, FX adds delay, SHIFT + MAIN backs up the loop, ERASE clears a pad’s notes and TIMING changes step size. Firmware, project management, slicing, mic recording and some shortcuts are outside the simulator’s scope.')+'</p>'+
-  '<p>'+t('连接 MIDI 只接收音符。请先调低音量，再试音。刷新页面会清除练习循环。','MIDI input only receives notes. Lower the volume before playing. Reloading the page clears your loops.')+'</p>'+docs())
+  '<p>'+t('连接 MIDI 只接收音符。请先调低音量，再试音。刷新页面会清除练习循环。','MIDI input only receives notes. Lower the volume before playing. Reloading the page clears your loops.')+'</p>'+docs()+
+  '<div><a href="https://github.com/paulzheng116/EP133-Lab" target="_blank" rel="noreferrer">'+t('GitHub 项目源码','Source on GitHub')+' '+icon('ExternalLink')+'</a></div>')
 let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
