@@ -1,5 +1,7 @@
 # EP-133 模拟器
 
+[PO 系列练习模拟器](https://paulzheng116.github.io/EP133-Lab/PO.html) · PO-33 K.O!、PO-12 rhythm、PO-32 tonic。下载 PO.html 即可离线跟练。先点 SOUND 再点数字，按 WRITE 写入，空格播放。PO-33 可导入本地音频。音色和部分效果为网页近似模拟，刷新会清空练习。
+
 **简体中文** · [English](README.en.md)　|　[▶ 在线体验](https://paulzheng116.github.io/EP133-Lab/)
 
 在浏览器里跟着橙色提示敲出第一段节奏，再把循环编成一首短曲，导出 WAV。无需连接 EP–133。

@@ -1,5 +1,7 @@
 # EP-133 Simulator
 
+[Pocket Operator Practice Simulator](https://paulzheng116.github.io/EP133-Lab/PO.html) · PO-33 K.O!, PO-12 rhythm and PO-32 tonic. Download PO.html for offline practice. Tap SOUND then a pad, toggle WRITE and press Space to play. PO-33 supports local audio imports. Sounds and selected FX are approximations. Reloading clears the session.
+
 [简体中文](README.md) · **English**　|　[▶ Try it online](https://paulzheng116.github.io/EP133-Lab/)
 
 Follow the orange prompts to tap out your first beat, arrange a loop into a short track, and export a WAV. All you need is a browser. An EP–133 is optional.
