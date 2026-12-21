@@ -82,6 +82,89 @@ main{grid-template-columns:minmax(0,380px);gap:16px;padding:14px 8px}
 #board{width:min(100%,326px)}aside{padding:16px}header strong:before{width:20px;height:20px}header a{padding:4px}
 }
 </style>
+<style id="theme">
+/* Astryx 0.7.16 light tokens, adapted for the standalone HTML builds.
+   https://github.com/meta/astryx */
+:root{
+  --color-background-body:#f1f4f7;
+  --color-background-surface:#fff;
+  --color-text-primary:#0a1317;
+  --color-text-secondary:#4e606f;
+  --color-accent:#0064e0;
+  --color-on-accent:#fff;
+  --color-border:#05365919;
+  --color-background-muted:#0536590c;
+  --radius-container:12px;
+  --radius-element:8px;
+  --radius-inner:4px;
+  --shadow-low:0 1px 1px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.1);
+  --ink:var(--color-text-primary);
+  --dim:var(--color-text-secondary);
+  --line:var(--color-border);
+  --tint:color-mix(in srgb,var(--color-accent) 8%,var(--color-background-surface));
+}
+body{
+  background:var(--color-background-body);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+header{box-shadow:0 1px var(--line)}
+header nav{border:none;padding:0;gap:.25rem}
+nav button{color:var(--dim);font-weight:600;position:relative}
+header nav :is(.active,.on){background:transparent;color:var(--color-accent)}
+nav :is(.active,.on)::after{
+  content:"";position:absolute;inset:auto 10% -.25rem;
+  height:.1875rem;background:currentColor;border-radius:var(--radius-inner);
+}
+:is(header,.side,.composer,dialog,aside) button,.tools a,#back,select,.crop input,.task,aside li,.sampleBox,.hint,#message{
+  border-radius:var(--radius-element);
+}
+:is(header,.side,aside,dialog) button:hover,.tools a:hover,#back:hover{background:var(--color-background-muted)}
+:is(header,.side,.composer,aside,dialog) :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+#languages,#lang{background:var(--color-background-muted);border:none;border-radius:var(--radius-element);color:var(--ink)}
+#languages button{border-radius:calc(var(--radius-inner) + 2px)}
+#languages button[aria-pressed=true]{background:var(--color-background-surface);color:var(--ink);box-shadow:var(--shadow-low)}
+.panel,aside,dialog,.transport,.composer,#quick{
+  border:0;border-radius:var(--radius-container);background:var(--color-background-surface);
+  box-shadow:var(--shadow-low);
+}
+#quick{padding:.25rem;gap:.25rem}
+#quick button{border-radius:var(--radius-element);height:2.25rem}
+#quick button+button{border-left:none}
+#quick button[aria-pressed=true],#keyIndex [aria-pressed=true],#content button.selected{
+  background:var(--tint);color:var(--color-accent);
+}
+.eyebrow,aside small,#back,.side>a,.composer a,#content a,.composer .links a{color:var(--color-accent);font-weight:600}
+.side>a{text-align:center;font-size:.8125rem;line-height:2;text-decoration:none}
+.side>a:hover{text-decoration:underline}
+p,.task,.hint,aside li,.between button,.mini,#status{color:var(--dim)}
+aside h1,.intro h1{font-size:1.625rem;letter-spacing:-.03em}
+.progress b,.task>i,aside li b{background:var(--line);border-radius:var(--radius-container)}
+.progress .done,.task.current>i,aside li:not(.done):first-child b,aside .done+li:not(.done) b{
+  background:var(--color-accent);color:var(--color-on-accent);
+}
+.task.current,aside li:not(.done):first-child,aside .done+li:not(.done){
+  background:var(--tint);color:var(--ink);border-color:transparent;
+}
+.task.ok>i,aside li.done b{background:var(--tint);color:var(--color-accent)}
+.hint,#message,.sampleBox,.between button,.row button:not(.primary){background:var(--color-background-muted);border:none}
+.actions,aside article{border-color:var(--line)}
+#tempo{accent-color:var(--color-accent)}
+#arranger button:not(.primary),.composer select,.crop input{border-color:var(--line)}
+#arranger button:not(.primary):hover{border-color:var(--color-accent)}
+#arranger button[aria-pressed=true],#arranger .songTabs [aria-pressed=true]{
+  background:var(--tint);color:var(--color-accent);border-color:currentColor;
+}
+#midi:not(.live),#demo,.side .primary,dialog .primary,#bounce .primary,#bounce #exportWav{
+  background:var(--color-accent);color:var(--color-on-accent);border-color:transparent;font-weight:600;
+}
+:is(#midi,#demo,.primary,#exportWav):enabled:hover{filter:brightness(.91)}
+@media(max-width:380px){
+  header nav{gap:0}
+  header strong{font-size:.75rem}
+  #back,#lang{padding-inline:.375rem}
+}
+</style>
 <header><strong>TE Simulator</strong><nav></nav><div><a href="index.html" id="back">EP-133 ↗</a><button id="lang">EN</button></div></header>
 <main>
 <section>

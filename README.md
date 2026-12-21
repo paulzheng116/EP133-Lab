@@ -51,7 +51,7 @@
 
 ## 修改
 
-直接编辑 index.html、style.css、audio.js、lessons.js、english.js、app.js。在本目录运行 `node build.mjs` 即可重新打包 EP133.html。
+界面采用 [Astryx](https://github.com/meta/astryx) 浅色设计规范。共享样式在 `theme.css`，EP-133 布局在 `style.css`。修改后运行 `node build.mjs`，重新生成 `EP133.html` 并同步 `PO.html` 内嵌主题。
 
 真机参考 · [清除音符](https://teenage.engineering/guides/ep-133/play-and-record) / [USB 采样](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [歌曲模式](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
 
