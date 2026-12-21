@@ -521,13 +521,13 @@ $('shortcuts').onclick=()=>modal(t('键盘与鼠标','Keyboard and mouse'),
   '<p>'+t('<kbd>空格</kbd> 播放或停止　<kbd>R</kbd> 录音<br><kbd>S</kbd> 声音　<kbd>M</kbd> 主界面　<kbd>T</kbd> 速度<br><kbd>K</kbd> 琴键　<kbd>−</kbd> <kbd>+</kbd> 前后调整','<kbd>Space</kbd> Play or stop　<kbd>R</kbd> Record<br><kbd>S</kbd> Sound　<kbd>M</kbd> Main　<kbd>T</kbd> Tempo<br><kbd>K</kbd> Keys　<kbd>−</kbd> <kbd>+</kbd> Adjust or step')+'</p>'+
   '<p>'+t('上下拖动旋钮或滚动鼠标滚轮调节。按 Esc 停止播放并重置未完成的跟练。逐步录音时按住 R 再敲垫，或依次点击 RECORD 和打击垫。','Drag a knob vertically or use the mouse wheel. Esc stops playback and resets an unfinished exercise. To record a step, hold R and tap a pad, or click RECORD followed by a pad.')+'</p>')
 const docs=()=>'<a href="https://teenage.engineering/guides/ep-133/get-started" target="_blank" rel="noreferrer">'+t('打开官方入门指南','Official getting started guide')+' '+icon('ExternalLink')+'</a>'
-$('help').onclick=()=>modal(t('EP-133 模拟器','EP-133 Simulator'),
+$('help').onclick=()=>modal('TE Simulator · EP-133',
   '<p>'+t('按橙色光圈提示练习，选「课程目录」可以跳课。点「自由演奏」试试自己做一段，或载入刚录好的课堂循环。','Follow the orange outline. Choose Lessons to jump to a different exercise. In Free play you can make your own beat or load your lesson loop.')+'</p>'+
   '<p>'+t('面板图来自 ','Panel illustration from the ')+'<a href="https://teenage.engineering/guides/ep-133" target="_blank" rel="noreferrer">'+t('teenage engineering 官方指南','teenage engineering guide')+'</a>'+t('。','.')+'</p>'+
   '<p>'+t('这是非官方教学模拟器。音色由浏览器合成，界面、音色编号和声音可能与真机不同。模拟单小节 4/4 循环，实时录音按十六分音符量化。','This unofficial simulator synthesizes sounds in your browser. Controls, sample numbers and sounds can differ from the EP-133. The loop is one bar of 4/4. Live notes snap to sixteenth notes.')+'</p>'+
   '<p>'+t('简化功能包括 SAMPLE 本地导入、FX 延迟、SHIFT + MAIN 临时备份、ERASE 按垫清除和 TIMING 步进间隔。未模拟固件、项目管理、切片、麦克风录音或完整组合键。','SAMPLE imports audio, FX adds delay, SHIFT + MAIN backs up the loop, ERASE clears a pad’s notes and TIMING changes step size. Firmware, project management, slicing, mic recording and some shortcuts are outside the simulator’s scope.')+'</p>'+
   '<p>'+t('连接 MIDI 只接收音符。请先调低音量，再试音。刷新页面会清除练习循环。','MIDI input only receives notes. Lower the volume before playing. Reloading the page clears your loops.')+'</p>'+docs()+
-  '<div><a href="https://github.com/paulzheng116/EP133-Lab" target="_blank" rel="noreferrer">'+t('GitHub 项目源码','Source on GitHub')+' '+icon('ExternalLink')+'</a></div>')
+  '<div><a href="https://github.com/paulzheng116/TE-Simulator" target="_blank" rel="noreferrer">'+t('GitHub 项目源码','Source on GitHub')+' '+icon('ExternalLink')+'</a></div>')
 let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
@@ -604,7 +604,7 @@ function describe(el,text){
 function localize(){
   lessons=t(zhLessons,englishLessons)
   document.documentElement.lang=t('zh-CN','en')
-  document.title=t('EP-133 模拟器','EP-133 Simulator')+' · K.O. II'
+  document.title='TE Simulator · EP-133 K.O. II'
   $('guide').lastChild.textContent=t('跟练课程','Lessons')
   $('jam').lastChild.textContent=t('自由演奏','Free play')
   $('languages').setAttribute('aria-label',t('语言','Language'))

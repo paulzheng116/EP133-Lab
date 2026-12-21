@@ -1,16 +1,18 @@
-# EP-133 Simulator
+# TE Simulator
 
-[Pocket Operator Practice Simulator](https://paulzheng116.github.io/EP133-Lab/PO.html) · PO-33 K.O!, PO-12 rhythm and PO-32 tonic. Download PO.html for offline practice. Tap SOUND then a pad, toggle WRITE and press Space to play. PO-33 supports local audio imports. Sounds and selected FX are approximations. Reloading clears the session.
+[简体中文](README.md) · **English**　|　[▶ Try EP-133](https://paulzheng116.github.io/TE-Simulator/)
 
-[简体中文](README.md) · **English**　|　[▶ Try it online](https://paulzheng116.github.io/EP133-Lab/)
+[Pocket Operator Practice Simulator](https://paulzheng116.github.io/TE-Simulator/PO.html) · PO-33 K.O!, PO-12 rhythm and PO-32 tonic. Download PO.html for offline practice. Tap SOUND then a pad, toggle WRITE and press Space to play. PO-33 supports local audio imports. Sounds and selected FX are approximations. Reloading clears the session.
+
+## EP-133 K.O. II
 
 Follow the orange prompts to tap out your first beat, arrange a loop into a short track, and export a WAV. All you need is a browser. An EP–133 is optional.
 
-[![First guided lesson, Meet the pads](preview-en.png)](https://paulzheng116.github.io/EP133-Lab/)
+[![First guided lesson, Meet the pads](preview-en.png)](https://paulzheng116.github.io/TE-Simulator/)
 
 ## Quick start
 
-[Open the simulator](https://paulzheng116.github.io/EP133-Lab/) or [download the ZIP](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip), extract it, and double-click `EP133.html` to play offline. Desktop Chrome is recommended. Click a pad to enable sound.
+[Open the simulator](https://paulzheng116.github.io/TE-Simulator/) or [download the ZIP](https://github.com/paulzheng116/TE-Simulator/archive/refs/heads/main.zip), extract it, and double-click `EP133.html` to play offline. Desktop Chrome is recommended. Click a pad to enable sound.
 
 Select **EN** in the upper right. You can switch languages mid-lesson without interrupting playback or losing your loop. The browser remembers your choice when local storage is available. Open **Lessons** and follow the orange prompts. Select **On device** for the corresponding hardware steps.
 

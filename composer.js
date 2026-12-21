@@ -188,7 +188,7 @@ function showComposer(){
   clearPreview()
   $('arranger').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
     '<div class="songName"><h2>'+ (pr.own?t('当前节奏','My beat'):ex.title)+'</h2><strong>'+ex.bpm+' BPM</strong></div>'+recipe(pr)+macGuide()+
-    '<a class="references" href="https://github.com/paulzheng116/EP133-Lab/blob/main/docs/ep133-arrangement-examples.md" target="_blank" rel="noopener">'+t('编曲参考库 · 官方教程、演奏视频与鼓谱','Reference library · Guides, performances and drum patterns (Chinese)')+icon('ExternalLink')+'</a>'+
+    '<a class="references" href="https://github.com/paulzheng116/TE-Simulator/blob/main/docs/ep133-arrangement-examples.md" target="_blank" rel="noopener">'+t('编曲参考库 · 官方教程、演奏视频与鼓谱','Reference library · Guides, performances and drum patterns (Chinese)')+icon('ExternalLink')+'</a>'+
     '<div class="sampleBox"><div class="sampleTop"><strong>'+t('01　截取本机音乐','01　Sample local music')+'</strong><button id="chooseClip">'+t('选音频文件','Choose audio')+'</button></div>'+
     '<input type="file" id="songFile" hidden accept="audio/*"><p id="sampleMsg"></p>'+
     '<div id="trimBox" hidden><div class="crop"><label>'+t('起点 / 秒','Start / s')+' <input id="startSec" type="number" min="0" step="0.01"></label><label>'+t('长度 / 秒','Length / s')+' <input id="lenSec" type="number" min="0.01" max="15" step="0.01"></label></div>'+

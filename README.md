@@ -1,16 +1,18 @@
-# EP-133 模拟器
+# TE Simulator
 
-[PO 系列练习模拟器](https://paulzheng116.github.io/EP133-Lab/PO.html) · PO-33 K.O!、PO-12 rhythm、PO-32 tonic。下载 PO.html 即可离线跟练。先点 SOUND 再点数字，按 WRITE 写入，空格播放。PO-33 可导入本地音频。音色和部分效果为网页近似模拟，刷新会清空练习。
+**简体中文** · [English](README.en.md)　|　[▶ EP-133 在线体验](https://paulzheng116.github.io/TE-Simulator/)
 
-**简体中文** · [English](README.en.md)　|　[▶ 在线体验](https://paulzheng116.github.io/EP133-Lab/)
+[PO 系列练习模拟器](https://paulzheng116.github.io/TE-Simulator/PO.html) · PO-33 K.O!、PO-12 rhythm、PO-32 tonic。下载 PO.html 即可离线跟练。先点 SOUND 再点数字，按 WRITE 写入，空格播放。PO-33 可导入本地音频。音色和部分效果为网页近似模拟，刷新会清空练习。
+
+## EP-133 K.O. II
 
 在浏览器里跟着橙色提示敲出第一段节奏，再把循环编成一首短曲，导出 WAV。无需连接 EP–133。
 
-[![跟练课程，认识打击垫](preview.png)](https://paulzheng116.github.io/EP133-Lab/)
+[![跟练课程，认识打击垫](preview.png)](https://paulzheng116.github.io/TE-Simulator/)
 
 ## 快速开始
 
-打开[在线模拟器](https://paulzheng116.github.io/EP133-Lab/)，或[下载项目](https://github.com/paulzheng116/EP133-Lab/archive/refs/heads/main.zip)解压后双击 `EP133.html` 离线使用。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
+打开[在线模拟器](https://paulzheng116.github.io/TE-Simulator/)，或[下载项目](https://github.com/paulzheng116/TE-Simulator/archive/refs/heads/main.zip)解压后双击 `EP133.html` 离线使用。首次点击按键后浏览器才会发声。建议用桌面版 Chrome。进入「跟练课程」，按橙色提示操作。点「真机对照」查看本课在硬件上的操作方法。
 
 右上角选择「中文」或「EN」。切换语言保留当前练习、循环和播放状态。浏览器允许本地存储时会记住语言。
 

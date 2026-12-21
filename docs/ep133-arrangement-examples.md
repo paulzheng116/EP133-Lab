@@ -3,7 +3,7 @@
 > 搜集日期：2026-12-20（新加坡时间）
 > 用途：给 EP-133 模拟器的「编曲实例」和真机练习提供可拆解的编曲参考。
 > 原则：只收录能打开、能核对的来源；来源里没有写的 BPM、分组或 Pattern 一律不补。凡是本文作者根据来源整理出的练习步骤，都标注「整理建议」。
-> [打开模拟器](https://paulzheng116.github.io/EP133-Lab/) → 编曲实例。7 首原创示例和 2 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
+> [打开模拟器](https://paulzheng116.github.io/TE-Simulator/) → 编曲实例。7 首原创示例和 2 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
 
 ## 目录
 

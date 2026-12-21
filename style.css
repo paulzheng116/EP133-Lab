@@ -162,7 +162,7 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
  nav{position:static;transform:none}nav button{padding-inline:7px;gap:5px}
 
  header{padding-inline:16px}
- .brand{width:109px}
+ .brand img{width:132px}
 }
 @media(max-width:740px){
 
@@ -177,7 +177,7 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
 @media(max-width:380px){
  header{padding-inline:8px}
  .brand{width:109px;max-width:calc(100% - 202px)}
- .brand img{width:226px;flex:none}
+ .brand img{width:100%}
  .tools{gap:0}
  .eyebrow{letter-spacing:0}
  :lang(en) .actions{gap:4px}
