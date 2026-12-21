@@ -291,7 +291,7 @@ nav :is(.active,.on)::after{
 }
 :is(header,.side,aside,dialog) button:hover,.tools a:hover,#back:hover{background:var(--color-background-muted)}
 :is(header,.side,.composer,aside,dialog) :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
-#languages,#lang{background:var(--color-background-muted);border:none;border-radius:var(--radius-element);color:var(--ink)}
+#languages{background:var(--color-background-muted);border:none;border-radius:var(--radius-element);color:var(--ink)}
 #languages button{border-radius:calc(var(--radius-inner) + 2px)}
 #languages button[aria-pressed=true]{background:var(--color-background-surface);color:var(--ink);box-shadow:var(--shadow-low)}
 .panel,aside,dialog,.transport,.composer,#quick{
@@ -331,7 +331,6 @@ aside h1,.intro h1{font-size:1.625rem;letter-spacing:-.03em}
 :is(#midi,#demo,.primary,#exportWav):enabled:hover{filter:brightness(.91)}
 @media(max-width:380px){
   header nav{gap:0}
-  #back,#lang{padding-inline:.375rem}
 }
 </style>
 </head>
