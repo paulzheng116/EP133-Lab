@@ -2,17 +2,19 @@
 
 [简体中文](README.md) · **English**　|　[▶ Try EP-133](https://paulzheng116.github.io/TE-Simulator/)
 
-[Pocket Operator Practice Simulator](https://paulzheng116.github.io/TE-Simulator/PO.html) · PO-33 K.O!, PO-12 rhythm and PO-32 tonic. Download PO.html for offline practice. Tap SOUND then a pad, toggle WRITE and press Space to play. PO-33 supports local audio imports. Sounds and selected FX are approximations. Reloading clears the session.
-
-| PO-33 K.O! | PO-12 rhythm | PO-32 tonic |
-| :---: | :---: | :---: |
-| <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#33"><img src="po-33.png" width="220" alt="PO-33 K.O!"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#12"><img src="po-12.png" width="220" alt="PO-12 rhythm"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#32"><img src="po-32.png" width="220" alt="PO-32 tonic"></a> |
-
 ## EP-133 K.O. II
 
 Follow the orange prompts to tap out your first beat, arrange a loop into a short track, and export a WAV. All you need is a browser. An EP–133 is optional.
 
 [![First guided lesson, Meet the pads](preview-en.png)](https://paulzheng116.github.io/TE-Simulator/)
+
+## Pocket Operator
+
+[Pocket Operator Practice Simulator](https://paulzheng116.github.io/TE-Simulator/PO.html) · PO-33 K.O!, PO-12 rhythm and PO-32 tonic. Download PO.html for offline practice. Tap SOUND then a pad, toggle WRITE and press Space to play. PO-33 supports local audio imports. Sounds and selected FX are approximations. Reloading clears the session.
+
+| PO-33 K.O! | PO-12 rhythm | PO-32 tonic |
+| :---: | :---: | :---: |
+| <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#33"><img src="po-33.png" width="220" alt="PO-33 K.O!"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#12"><img src="po-12.png" width="220" alt="PO-12 rhythm"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#32"><img src="po-32.png" width="220" alt="PO-32 tonic"></a> |
 
 ## Quick start
 
