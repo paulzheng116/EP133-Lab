@@ -1,6 +1,6 @@
 # TE Simulator
 
-**简体中文** · [English](README.en.md)　|　[▶ EP-133 在线体验](https://paulzheng116.github.io/TE-Simulator/)
+**简体中文** · [English](README.en.md)　|　[▶ 在线体验](https://paulzheng116.github.io/TE-Simulator/)
 
 ## EP-133 K.O. II
 
