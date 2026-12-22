@@ -4,6 +4,10 @@
 
 [PO 系列练习模拟器](https://paulzheng116.github.io/TE-Simulator/PO.html) · PO-33 K.O!、PO-12 rhythm、PO-32 tonic。下载 PO.html 即可离线跟练。先点 SOUND 再点数字，按 WRITE 写入，空格播放。PO-33 可导入本地音频。音色和部分效果为网页近似模拟，刷新会清空练习。
 
+| PO-33 K.O! | PO-12 rhythm | PO-32 tonic |
+| :---: | :---: | :---: |
+| <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#33"><img src="po-33.png" width="220" alt="PO-33 K.O!"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#12"><img src="po-12.png" width="220" alt="PO-12 rhythm"></a> | <a href="https://paulzheng116.github.io/TE-Simulator/PO.html#32"><img src="po-32.png" width="220" alt="PO-32 tonic"></a> |
+
 ## EP-133 K.O. II
 
 在浏览器里跟着橙色提示敲出第一段节奏，再把循环编成一首短曲，导出 WAV。无需连接 EP–133。
