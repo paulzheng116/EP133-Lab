@@ -24,6 +24,22 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 header{box-shadow:0 1px var(--line)}
+.brand{display:flex;align-items:center;gap:.5rem;flex:none}
+.brand img{width:179px;height:29px;object-fit:cover;object-position:left}
+#products{position:relative;font-size:.8125rem;font-weight:600;white-space:nowrap}
+#products summary,#products a{display:flex;align-items:center;gap:.375rem;height:2.25rem;padding:0 .75rem;border-radius:var(--radius-element);cursor:pointer}
+#products summary{list-style:none;user-select:none;-webkit-user-select:none}
+#products summary::-webkit-details-marker{display:none}
+#products summary:hover,#products[open] summary,#products a:hover{background:var(--color-background-muted)}
+#products span{color:var(--dim);font-weight:500}
+#products svg{width:14px;height:14px;margin-left:.125rem;color:var(--dim)}
+#products[open] svg{transform:rotate(180deg)}
+#products div{
+  position:absolute;z-index:20;top:calc(100% + .375rem);left:0;min-width:11.5rem;padding:.25rem;display:grid;gap:.125rem;
+  background:var(--color-background-surface);border-radius:var(--radius-container);box-shadow:var(--shadow-low),0 8px 24px rgba(0,0,0,.12);
+}
+#products a{color:inherit;font:inherit;text-decoration:none}
+#products a[aria-current]{background:var(--tint)}
 header nav{border:none;padding:0;gap:.25rem}
 nav button{color:var(--dim);font-weight:600;position:relative}
 header nav :is(.active,.on){background:transparent;color:var(--color-accent)}
@@ -31,10 +47,10 @@ nav :is(.active,.on)::after{
   content:"";position:absolute;inset:auto 10% -.25rem;
   height:.1875rem;background:currentColor;border-radius:var(--radius-inner);
 }
-:is(header,.side,.composer,dialog,aside) button,.tools a,#back,select,.crop input,.task,aside li,.sampleBox,.hint,#message{
+:is(header,.side,.composer,dialog,aside) button,.tools a,select,.crop input,.task,aside li,.sampleBox,.hint,#message{
   border-radius:var(--radius-element);
 }
-:is(header,.side,aside,dialog) button:hover,.tools a:hover,#back:hover{background:var(--color-background-muted)}
+:is(header,.side,aside,dialog) button:hover,.tools a:hover{background:var(--color-background-muted)}
 :is(header,.side,.composer,aside,dialog) :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
 #languages{background:var(--color-background-muted);border:none;border-radius:var(--radius-element);color:var(--ink)}
 #languages button{border-radius:calc(var(--radius-inner) + 2px)}
@@ -49,9 +65,7 @@ nav :is(.active,.on)::after{
 #quick button[aria-pressed=true],#keyIndex [aria-pressed=true],#content button.selected{
   background:var(--tint);color:var(--color-accent);
 }
-.eyebrow,aside small,#back,.side>a,.composer a,#content a,.composer .links a{color:var(--color-accent);font-weight:600}
-.side>a{text-align:center;font-size:.8125rem;line-height:2;text-decoration:none}
-.side>a:hover{text-decoration:underline}
+.eyebrow,aside small,.composer a,#content a,.composer .links a{color:var(--color-accent);font-weight:600}
 p,.task,.hint,aside li,.between button,.mini,#status{color:var(--dim)}
 aside h1,.intro h1{font-size:1.625rem;letter-spacing:-.03em}
 .progress b,.task>i,aside li b{background:var(--line);border-radius:var(--radius-container)}
@@ -74,6 +88,10 @@ aside h1,.intro h1{font-size:1.625rem;letter-spacing:-.03em}
   background:var(--color-accent);color:var(--color-on-accent);border-color:transparent;font-weight:600;
 }
 :is(#midi,#demo,.primary,#exportWav):enabled:hover{filter:brightness(.91)}
+@media(max-width:1240px){.brand img{width:132px;height:21px}}
+@media(max-width:1000px){.brand{gap:.25rem}.brand img{width:28px;height:29px}}
+@media(max-width:900px){#products summary span{display:none}#products summary{padding-inline:.5rem}}
 @media(max-width:380px){
-  header nav{gap:0}
+  header nav,.brand{gap:0}
+  #products summary{padding-inline:.25rem}
 }

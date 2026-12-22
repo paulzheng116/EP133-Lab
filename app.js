@@ -532,7 +532,7 @@ let heldR=false,rFromKeyboard=false
 const shortcuts={' ':'PLAY',r:'RECORD',s:'SOUND',t:'TEMPO',m:'MAIN',k:'KEYS','=':'plus','+':'plus','-':'minus',enter:'ENTER',arrowright:'plus',arrowleft:'minus'}
 window.addEventListener('keydown',e=>{
   if(inspecting&&e.key==='Escape'&&!dialog.open){setInspect(false);return}
-  if(e.target.id==='github'||!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
+  if(usingProducts(e)||e.target.id==='github'||!$('arranger').hidden||dialog.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
   if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return
   if(e.key==='Escape'){
     if(playing||rec){
@@ -605,6 +605,7 @@ function localize(){
   lessons=t(zhLessons,englishLessons)
   document.documentElement.lang=t('zh-CN','en')
   document.title='TE Simulator · EP-133 K.O. II'
+  showProduct('EP-133',t('切换产品','Switch product'))
   $('guide').lastChild.textContent=t('跟练课程','Lessons')
   $('jam').lastChild.textContent=t('自由演奏','Free play')
   $('languages').setAttribute('aria-label',t('语言','Language'))

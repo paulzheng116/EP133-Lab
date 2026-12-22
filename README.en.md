@@ -54,7 +54,7 @@ The [panel SVG](https://assets.teenage.engineering/_img/69846a42a435315f2920cfd2
 
 ## Development
 
-The shared [Astryx](https://github.com/meta/astryx) light theme lives in `theme.css`. Edit `style.css` for the EP-133 layout. Run `node build.mjs` to rebuild `EP133.html` and update the embedded theme in `PO.html`.
+The shared [Astryx](https://github.com/meta/astryx) light theme lives in `theme.css` and the product menu in `products.js`. Edit `style.css` for the EP-133 layout. Run `node build.mjs` to rebuild `EP133.html` and update the embedded theme and product menu in `PO.html`.
 
 Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-and-record) / [USB sampling](https://teenage.engineering/guides/ep-133/how-to) / [EP Sample Tool](https://teenage.engineering/apps/ep-sample-tool) / [Song mode](https://teenage.engineering/guides/ep-133/modes) / [QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac).
 

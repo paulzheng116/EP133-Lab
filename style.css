@@ -12,7 +12,6 @@ i{display:inline-flex;font-style:normal}
 h1,h2,p{margin:0}
 header,.brand,nav,.tools,.transport,.between,.modalHead,.actions,.row,.hint,.currentBar{display:flex;align-items:center}
 header{height:72px;padding:0 32px;justify-content:space-between}
-.brand{overflow:hidden;flex:none}
 nav{position:absolute;left:calc(50% + 20px);transform:translateX(-50%);border:1px solid #e5e5e5}
 nav button{color:var(--dim);padding:8px 18px;font-size:13px;white-space:nowrap}
 nav svg{width:17px;height:17px}
@@ -162,12 +161,9 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
  nav{position:static;transform:none}nav button{padding-inline:7px;gap:5px}
 
  header{padding-inline:16px}
- .brand img{width:132px}
 }
 @media(max-width:740px){
 
- .brand{max-width:calc(100% - 220px);height:36px}
- .brand img{width:100%}
  .tools button,.tools a{min-width:31px}
  #languages button{min-width:32px}
 
@@ -176,8 +172,6 @@ nav .active{box-shadow:none;background:#231f20;color:#fff}
 }
 @media(max-width:380px){
  header{padding-inline:8px}
- .brand{width:109px;max-width:calc(100% - 202px)}
- .brand img{width:100%}
  .tools{gap:0}
  .eyebrow{letter-spacing:0}
  :lang(en) .actions{gap:4px}
