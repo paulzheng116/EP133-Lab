@@ -80,6 +80,7 @@ li b{border-radius:50%;font-size:12px}
 #grid button:nth-child(4n+1){background:var(--color-background-muted)}
 #grid button.used{background:var(--color-accent);color:var(--color-on-accent)}
 #grid button.now{outline:2px solid var(--orange);outline-offset:1px}
+#styles{display:grid;grid-template-columns:repeat(3,1fr)}
 #styles button{flex:1;padding:8px 4px;background:var(--color-background-muted);white-space:nowrap}
 #styles [aria-pressed=true]{background:var(--tint)}
 #sections{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:12px 0}
@@ -91,6 +92,7 @@ li b{border-radius:50%;font-size:12px}
 #recipe{font-size:13px;margin-bottom:12px}
 #recipe summary{cursor:pointer;font-weight:600}
 #recipe dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}
+#recipe a{padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline}
 #recipe dd{margin:0;font:12px/1.7 Menlo,monospace}
 #tempo{accent-color:var(--orange)}
 #tip,#help{font-size:13px}
@@ -354,21 +356,31 @@ function drawPanel(){
 $('#toggle').onclick=play
 
 // Each song layers its tracks into P01–P04. Steps are 1–16, or [step, note] on PO-33.
+// Songs marked book adapt drum patterns from Pocket Operations by Paul Wenzel, CC BY 4.0.
 const songs={
  33:[
   {style:'Lo-fi',bpm:84,tracks:[[8,[1,[5,1],7,11,[13,1]]],[9,[[3,2],[7,2],[11,2],[15,2]]],[2,[1,[7,4],[11,2]]],[0,[[3,7],[6,9],[10,11],[15,6]]]],parts:['03','012','0123','23']},
   {style:'Boom Bap',bpm:92,tracks:[[8,[1,[5,1],8,11,[13,1]]],[9,[1,3,5,7,9,11,13,15].map(n=>[n,2])],[2,[1,8,[11,2],[15,1]]],[7,[[3,7],[4,9],[12,6]]]],parts:['01','012','0123','13']},
-  {style:'House',bpm:122,tracks:[[8,[1,5,9,13]],[9,[[5,8],[13,8]]],[10,[[3,3],[7,3],[11,3],[15,3]]],[2,[3,7,[11,4],[15,6]]],[5,[[1,7],[4,9],[7,11],[11,9],[14,7]]]],parts:['02','0123','01234','04']}
+  {style:'House',bpm:122,tracks:[[8,[1,5,9,13]],[9,[[5,8],[13,8]]],[10,[[3,3],[7,3],[11,3],[15,3]]],[2,[3,7,[11,4],[15,6]]],[5,[[1,7],[4,9],[7,11],[11,9],[14,7]]]],parts:['02','0123','01234','04']},
+  {style:'Reggaeton',book:true,bpm:94,tracks:[[8,[1,[4,1],5,[7,1],9,[12,1],13,[15,1]]],[9,[1,3,5,7,9,11,13,15].map(n=>[n,2])],[2,[1,4,[7,4],9,12,[15,7]]],[3,[[1,11],[4,8],[7,7],[11,8],[14,11]]]],parts:['13','012','0123','03']},
+  {style:'Jungle',book:true,bpm:165,tracks:[[9,[1,3,[5,1],[8,1],[10,1],11,[15,1]]],[10,[[1,3],[3,2],[5,2],[7,2],[9,2],[11,2],[13,2],[15,2]]],[2,[1,[7,4],[11,6],[14,3]]],[6,[[3,4],[6,2],[12,0]]]],parts:['13','012','0123','02']},
+  {style:'Synthwave',book:true,bpm:108,tracks:[[8,[1,[5,1],9,[13,1]]],[9,nums.map(n=>[n+1,n===13?3:2])],[2,[1,[3,7],5,[7,7],9,[11,7],13,[15,7]]],[3,[[2,7],[4,9],[6,11],[8,9],[10,7],[12,9],[14,11],[16,12]]]],parts:['23','012','0123','13']}
  ],
  12:[
   {style:'House',bpm:124,tracks:[[0,[1,5,9,13]],[8,[5,13]],[2,[2,4,6,8,10,12,14,16]],[3,[3,7,11,15]],[15,[3,7,11,12,15]],[12,[4,7,12]]],parts:['02','0134','012345','035']},
   {style:'Electro',bpm:112,tracks:[[0,[1,4,7,11]],[1,[5,13]],[2,[1,3,5,7,9,11,13,15]],[15,[1,4,7,11,14]],[12,[1,4,7,9,12,15]],[10,[15,16]]],parts:['02','0123','012345','24']},
-  {style:'Breakbeat',bpm:130,tracks:[[0,[1,3,11,12]],[1,[5,8,10,13]],[2,[1,3,5,7,9,13,15]],[3,[11]],[15,[1,7,11]],[5,[4,15]]],parts:['12','0123','012345','025']}
+  {style:'Breakbeat',bpm:130,tracks:[[0,[1,3,11,12]],[1,[5,8,10,13]],[2,[1,3,5,7,9,13,15]],[3,[11]],[15,[1,7,11]],[5,[4,15]]],parts:['12','0123','012345','025']},
+  {style:'Techno',book:true,bpm:130,tracks:[[0,[1,5,9,13,15]],[8,[5,13]],[3,[3,7,11,15]],[2,[10]],[15,[3,7,8,11,15]],[13,[1,4,7,10,13,16]]],parts:['02','0124','012345','025']},
+  {style:'Miami Bass',book:true,bpm:128,tracks:[[0,[1,7,11,14]],[1,[5,13]],[2,[1,3,4,5,7,8,9,11,12,13,15,16]],[15,[1,7,11,14]],[8,[5,13]],[12,[3,6,10,15]]],parts:['23','0123','012345','25']},
+  {style:'Bossa Nova',book:true,bpm:72,tracks:[[5,[1,4,7,11,14]],[0,[1,4,5,8,9,12,13,16]],[2,nums.map(n=>n+1)],[15,[1,4,9,12]],[11,[8,16]]],parts:['02','012','01234','03']}
  ],
  32:[
   {style:'Techno',bpm:132,tracks:[[0,[1,5,9,13]],[6,[3,7,11,15]],[2,[2,4,6,8,10,12,14,16]],[12,[3,7,11,15]],[11,[5,13]],[7,[4,10,15]]],parts:['01','0134','012345','025']},
   {style:'Dub',bpm:76,tracks:[[0,[9]],[9,[9]],[6,[1,3,5,7,9,11,13,15]],[12,[1,4,7,11,14]],[7,[6,14]],[3,[3,11]]],parts:['24','0123','012345','35']},
-  {style:'Trap',bpm:144,tracks:[[0,[1,7,11]],[1,[9]],[6,[1,3,5,7,9,11,13,14,15,16]],[12,[4,12,15]],[11,[9]],[15,[6,14]]],parts:['23','0123','012345','25']}
+  {style:'Trap',bpm:144,tracks:[[0,[1,7,11]],[1,[9]],[6,[1,3,5,7,9,11,13,14,15,16]],[12,[4,12,15]],[11,[9]],[15,[6,14]]],parts:['23','0123','012345','25']},
+  {style:'UK Garage',book:true,bpm:132,tracks:[[0,[1,11]],[11,[5,13]],[6,[3,7,11,15]],[9,[2,8,14]],[12,[4,7,14]],[15,[6,12]]],parts:['23','0123','012345','035']},
+  {style:'Dubstep',book:true,bpm:140,tracks:[[0,[1,4,7,11]],[1,[9]],[6,[2,3,7,12,15]],[14,[5,14]],[12,[3,6,9,13]],[7,[6,16]]],parts:['23','0123','012345','34']},
+  {style:'Footwork',book:true,bpm:160,tracks:[[0,[1,4,7,9,12,15]],[11,[13]],[9,nums.map(n=>n+1)],[6,[3,7,8,11,15]],[12,[3,6,11,14]],[15,[6,10,16]]],parts:['02','0123','012345','24']}
  ]
 }
 const fresh=()=>({patterns:nums.map(empty),slot:0,bank:0,note:0,write:false,bpm:models[id][1],samples:[],params:nums.map(()=>[50,50]),fx:null})
@@ -437,11 +449,12 @@ function localize(){
  $('#help').textContent=(id===33?t('RECORD 导入当前槽，1–8 变调，9–16 等分切片。','RECORD imports to this slot. 1–8 pitch, 9–16 slice.'):id===32?t('每列共用一个声道。ACCENT + 步号加重音。','One voice per column. ACCENT + step adds emphasis.'):t('M + 已写入的步号切换连击。','M + active step cycles repeats.'))+t(' 示范使用空段落。刷新后清空。',' Demo uses an empty pattern. Reload resets all.')
 }
 function showSong(){
- const {song:current}=states[id],{tracks}=songs[id][current],names=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
+ const {song:current}=states[id],{tracks,book}=songs[id][current],names=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
  $('#styles').innerHTML=songs[id].map((x,i)=>`<button data-song="${i}" aria-pressed="${i===current}">${x.style}</button>`).join('')
  $('#sections').innerHTML=names.map((name,i)=>`<div><button data-part="${i}">${name}<span></span></button><select aria-label="${name}${t('小节数',' bars')}">${[0,1,2,3,4,6,8].map(n=>`<option value="${n}"${n===s.bars[i]?' selected':''}>${n}${t(' 小节',n===1?' bar':' bars')}</option>`).join('')}</select></div>`).join('')
  $('#sections').querySelectorAll('select').forEach((el,i)=>el.onchange=()=>{stop();s.bars[i]=+el.value;render()})
- $('#recipe').innerHTML='<summary>'+t('查看 16 步谱例','View the 16-step recipe')+'</summary><dl>'+tracks.map(track=>'<dt>'+(track[0]+1)+' '+models[id][2].split(' ')[track[0]]+'</dt><dd>'+stepsOf(track).map(([step,note])=>step+(id===33?'('+(note+1)+')':'')).join(' · ')+'</dd>').join('')+'</dl>'+(id===33?'<p>'+t('括号内是 LIVE 下先选的音符键。','Parentheses show the note key to select in LIVE first.')+'</p>':'')
+ $('#recipe').innerHTML='<summary>'+t('查看 16 步谱例','View the 16-step recipe')+'</summary><dl>'+tracks.map(track=>'<dt>'+(track[0]+1)+' '+models[id][2].split(' ')[track[0]]+'</dt><dd>'+stepsOf(track).map(([step,note])=>step+(id===33?'('+(note+1)+')':'')).join(' · ')+'</dd>').join('')+'</dl>'+(id===33?'<p>'+t('括号内是 LIVE 下先选的音符键。','Parentheses show the note key to select in LIVE first.')+'</p>':'')+
+  (book?'<p>'+t('鼓谱改编自','Drum pattern adapted from')+' <a href="https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html" target="_blank" rel="noopener">Pocket Operations</a> · Paul Wenzel · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+t('。速度、配器与分段为本站示范。','. Tempo, instrumentation and sections are simulator examples.')+'</p>':'')
 }
 const effects={
  33:{6:'Octave ↑',7:'Octave ↓'},

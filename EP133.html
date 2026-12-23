@@ -1543,11 +1543,26 @@ const examples=[
   {title:'Switchback',style:'Drum & Bass',bpm:172,leadVoice:15,clipVoice:9,kick:[1,11],snare:[5,13],hat:[1,3,4,7,9,11,12,15],bass:[[1,0],[6,3],[8,0],[11,-5],[14,7]],lead:[[3,19],[8,22],[12,15],[16,17]],sample:[2,6,10,14],roots:[0,0,3,-2],parts:['AD','AB','ABCD','AC'],
     tip:['把第二声底鼓推迟到第 11 步，军鼓稳在第 5、13 步。加入短沙锤，听它如何填满镲之间的空隙。','Delay the second kick until step 11. Keep the snare on 5 and 13, then add a short shaker between the hats.']},
   // Drum patterns adapted from DannyDesert/EP133-skill (see beats-license.txt).
-  {title:'Dust Jacket',style:'Boom Bap',template:true,bpm:92,clipVoice:16,kick:[1,7,9,15],ghost:7,snare:[5,13],hat:[1,3,5,7,9,13,15],openHat:[11],bass:[[1,0],[7,3],[9,7],[12,5],[15,-2]],lead:[[3,19],[6,15],[10,12],[14,17]],sample:[1,10],roots:[0,0,-5,-2],parts:['AD','AB','ABCD','CD'],
+  {title:'Dust Jacket',style:'Boom Bap',template:'skill',bpm:92,clipVoice:16,kick:[1,7,9,15],ghost:7,snare:[5,13],hat:[1,3,5,7,9,13,15],openHat:[11],bass:[[1,0],[7,3],[9,7],[12,5],[15,-2]],lead:[[3,19],[6,15],[10,12],[14,17]],sample:[1,10],roots:[0,0,-5,-2],parts:['AD','AB','ABCD','CD'],
     tip:['先听第 7 步的轻底鼓和第 11 步的开镲，再加贝斯。第 15 步的底鼓把节奏带回下一小节。','Listen for the ghost kick on step 7 and open hat on 11, then add bass. The kick on 15 leads into the next bar.']},
-  {title:'Night Shift',style:'Phonk',template:true,bpm:132,clipVoice:8,leadVoice:15,kick:[1,4,7,9,12,15],snare:[5,13],hat:Array.from({length:16},(_,i)=>i+1),bell:[1,5,9,13],bass:[[1,0],[4,0],[7,-2],[9,-5],[12,-2],[15,3]],lead:[[2,12],[5,19],[8,13],[11,12],[14,19],[16,15]],sample:[6,14],roots:[0,0,1,-2],parts:['AC','AB','ABCD','AD'],
-    tip:['用每拍一次的牛铃稳住速度，听十六分闭镲下的切分底鼓。高潮加入两声短采样，尾奏撤掉贝斯。','Count each beat with the cowbell. Hear the syncopated kick under steady sixteenth-note hats. Add two chops in the hook and drop the bass in the outro.']}
+  {title:'Night Shift',style:'Phonk',template:'skill',bpm:132,clipVoice:8,leadVoice:15,kick:[1,4,7,9,12,15],snare:[5,13],hat:Array.from({length:16},(_,i)=>i+1),bell:[1,5,9,13],bass:[[1,0],[4,0],[7,-2],[9,-5],[12,-2],[15,3]],lead:[[2,12],[5,19],[8,13],[11,12],[14,19],[16,15]],sample:[6,14],roots:[0,0,1,-2],parts:['AC','AB','ABCD','AD'],
+    tip:['用每拍一次的牛铃稳住速度，听十六分闭镲下的切分底鼓。高潮加入两声短采样，尾奏撤掉贝斯。','Count each beat with the cowbell. Hear the syncopated kick under steady sixteenth-note hats. Add two chops in the hook and drop the bass in the outro.']},
+  // Drum patterns adapted from Pocket Operations by Paul Wenzel, CC BY 4.0. Swing delays even steps by a fraction of a step.
+  {title:'Last Train',style:'UK Garage',template:'pocket',swing:.22,bpm:132,clipVoice:16,kick:[1,11],snare:[5,13],hat:[3,7,11,15],rim:[2,8,14],bass:[[1,0],[4,0],[8,12],[11,0],[14,7]],lead:[[3,19],[6,14],[11,19],[14,12]],sample:[1,8,12],roots:[0,0,-4,-2],parts:['AD','ABD','ABCD','CD'],
+    tip:['第 9 步故意不放底鼓，推迟到第 11 步，这就是 2-step 的跳感。偶数步稍微延后，真机按 TIMING 转 Y 加 swing。','Leave step 9 empty and push the second kick to 11 for the 2-step skip. Even steps land slightly late. On the device, press TIMING and turn Y for swing.']},
+  {title:'Side Street',style:'Reggaeton',template:'pocket',bpm:94,leadVoice:15,clipVoice:16,kick:[1,5,9,13],snare:[4,7,12,15],hat:[1,3,5,7,9,11,13,15],bass:[[1,0],[4,0],[7,7],[9,0],[12,0],[15,12]],lead:[[1,19],[4,14],[7,12],[11,14],[14,19]],sample:[1,9],roots:[0,-4,3,-2],parts:['CD','AB','ABCD','AD'],
+    tip:['底鼓踩四拍，军鼓落在第 4、7、12、15 步，合起来就是 dembow。先单听 A 组，再让贝斯跟着军鼓走。','Keep the kick on every beat and the snare on 4, 7, 12 and 15. Together they make the dembow. Solo group A first, then let the bass follow the snare.']},
+  {title:'Slow Ferry',style:'Bossa Nova',template:'pocket',bpm:72,leadVoice:15,clipVoice:16,kick:[1,4,5,8,9,12,13,16],ghost:[4,8,12,16],snare:[],hat:Array.from({length:16},(_,i)=>i+1),rim:[1,4,7,11,14],bass:[[1,0],[4,7],[9,0],[12,7]],lead:[[3,19],[6,14],[8,12],[11,14],[14,19]],sample:[1,7,14],roots:[0,5,-2,3],parts:['CD','ACD','ABCD','BC'],
+    tip:['全曲没有军鼓，由响木敲第 1、4、7、11、14 步。底鼓一重一轻像心跳，贝斯在根音和五度之间来回。','There is no snare. The rim plays 1, 4, 7, 11 and 14 over a heartbeat kick, while the bass rocks between root and fifth.']},
+  {title:'Concrete Hall',style:'Techno',template:'pocket',bpm:130,leadVoice:15,clipVoice:16,kick:[1,5,9,13,15],snare:[5,13],hat:[10],openHat:[3,7,11,15],bass:[[3,0],[7,0],[8,12],[11,0],[15,0],[16,12]],lead:[[1,12],[4,12],[7,15],[10,12],[13,19],[16,10]],sample:[4,14],roots:[0,0,0,-5],parts:['A','ABD','ABCD','AC'],
+    tip:['旋律每三步响一次，和四拍底鼓慢慢错开。根音几乎不动，靠开关各组来推进。','The lead repeats every three steps and drifts against the four-on-the-floor kick. The root barely moves, so build by switching groups on and off.']},
+  {title:'Underpass',style:'Dubstep',template:'pocket',bpm:140,clipVoice:7,kick:[1,4,7,11],snare:[9],hat:[2,3,7,12,15],openHat:[5,14],bass:[[1,0],[4,12],[6,0],[9,7],[11,0],[14,12]],lead:[[1,19],[8,14],[12,12]],sample:[6,16],roots:[0,0,-4,-2],parts:['CD','AB','ABCD','BD'],
+    tip:['军鼓只有第 9 步一下，听起来像 70 BPM。镲故意不均匀，空出来的位置留给贝斯。','A single snare on step 9 makes it feel like 70 BPM. The hats are uneven on purpose, leaving gaps for the bass.']}
 ]
+const credits={
+  skill:'<a href="https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md" target="_blank" rel="noopener">DannyDesert/EP133-skill</a>',
+  pocket:'<a href="https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html" target="_blank" rel="noopener">Pocket Operations</a> · Paul Wenzel · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
+}
 const guideLinks=[
   ['EP Sample Tool','https://teenage.engineering/apps/ep-sample-tool'],
   ['USB','https://teenage.engineering/guides/ep-133/how-to'],
@@ -1624,16 +1639,17 @@ function composeBar(pr,section,bar){
   const {own,ex,mix,parts}=pr
   const active=g=>parts[section].groups.includes(bankNames[g])
   const notes=[]
-  const note=(step,g,p,o=0,v=1)=>{if(active(g))notes.push({step:step-1,g,p:String(p),o,v})}
+  const note=(step,g,p,o=0,v=1)=>{if(active(g))notes.push({step:step-1+(step%2?0:ex.swing||0),g,p:String(p),o,v})}
   if(own){
     mix.seq.forEach((row,i)=>row.forEach(n=>{if(active(n.g))notes.push({...n,step:i})}))
     if(pr.clip&&!mix.seq.flat().some(n=>n.g===3&&n.p==='1'))note(1,3,1)
     return notes
   }
   const root=ex.roots[bar%4]
-  ex.kick.forEach(s=>note(s,0,1,0,s===ex.ghost ? .42:1))
+  ex.kick.forEach(s=>note(s,0,1,0,[].concat(ex.ghost).includes(s) ? .42:1))
   ex.openHat?.forEach(s=>note(s,0,6,0,.8))
   ex.bell?.forEach(s=>note(s,0,0,0,.62))
+  ex.rim?.forEach(s=>note(s,0,8,0,.7))
   ex.snare.forEach(s=>note(s,0,2,0,.77))
   ex.hat.forEach((s,i)=>note(s,0,3,0,i%2?.45:.68))
   ex.bass.forEach(([s,o])=>note(s,1,1,o+root))
@@ -1704,9 +1720,10 @@ function recipe(pr){
   const extra=[]
   if(ex.openHat)extra.push([t('A6 开镲','A6 Open hat'),ex.openHat.join(' · ')])
   if(ex.bell)extra.push([t('A0 牛铃','A0 Cowbell'),ex.bell.join(' · ')])
-  const credit=ex.template?'<p class="caption">'+t('鼓谱改编自','Drum pattern adapted from')+' <a href="https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md" target="_blank" rel="noopener">DannyDesert/EP133-skill</a>'+t('。速度、配器与分段为本站示范。','. Tempo, instrumentation and sections are simulator examples.')+'</p>':''
+  if(ex.rim)extra.push([t('A8 响木','A8 Rim'),ex.rim.join(' · ')])
+  const credit=ex.template?'<p class="caption">'+t('鼓谱改编自','Drum pattern adapted from')+' '+credits[ex.template]+t('。速度、配器与分段为本站示范。','. Tempo, instrumentation and sections are simulator examples.')+'</p>':''
   return '<p>'+t(...ex.tip)+'</p><details><summary>'+t('查看 16 步谱例','View the 16-step recipe')+'</summary><dl>'+
-    [[t('A1 底鼓','A1 Kick'),ex.kick.join(' · ')],[t('A2 军鼓','A2 Snare'),ex.snare.join(' · ')],[t('A3 闭镲','A3 Hat'),ex.hat.join(' · ')],...extra,[t('B 贝斯','B Bass'),steps(ex.bass)],[t('C 旋律','C Lead'),steps(ex.lead.map(([s,n])=>[s,n-12]))],[t('D1 采样','D1 Sample'),ex.sample.join(' · ')]].map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')+
+    [[t('A1 底鼓','A1 Kick'),ex.kick.join(' · ')],[t('A2 军鼓','A2 Snare'),ex.snare.join(' · ')],[t('A3 闭镲','A3 Hat'),ex.hat.join(' · ')],...extra,[t('B 贝斯','B Bass'),steps(ex.bass)],[t('C 旋律','C Lead'),steps(ex.lead.map(([s,n])=>[s,n-12]))],[t('D1 采样','D1 Sample'),ex.sample.join(' · ')]].filter(row=>row[1]).map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')+
     '</dl><p>'+t('数字是第几步，括号是相对根音的半音数。B、C 每四小节依次移调 ','Numbers are steps, with pitch in semitones in parentheses. B and C transpose every four bars by ')+ex.roots.join(' / ')+t(' 半音。每段重新计数。',' semitones. Restart the cycle in each section.')+
     (ex.template?'':t('前三段的末小节在 15、16 步加轻军鼓。',' The first three sections add soft snares on steps 15 and 16 of the last bar.'))+'</p>'+credit+'</details>'
 }

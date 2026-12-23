@@ -3,7 +3,7 @@
 > 搜集日期：2026-12-20（新加坡时间）
 > 用途：给 EP-133 模拟器的「编曲实例」和真机练习提供可拆解的编曲参考。
 > 原则：只收录能打开、能核对的来源；来源里没有写的 BPM、分组或 Pattern 一律不补。凡是本文作者根据来源整理出的练习步骤，都标注「整理建议」。
-> [打开模拟器](https://paulzheng116.github.io/TE-Simulator/) → 编曲实例。7 首原创示例和 2 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
+> [打开模拟器](https://paulzheng116.github.io/TE-Simulator/) → 编曲实例。7 首原创示例和 7 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
 
 ## 目录
 
@@ -243,7 +243,22 @@
 
 （以上数值直接取自仓库 `js/styles.js`。）
 
-### 4.4 速查与音色参考
+### 4.4 Pocket Operations：按风格分类的 16 步鼓谱集
+
+- 作者 Paul Wenzel，口袋书，[出版页](https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html)标注 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名后可以改编。
+- 收录两百多个 16 步鼓谱，按风格分章：Electro、House、Miami Bass、Hip Hop、Afro-Cuban、Drum and Bass、EDM、Dub、Reggaeton 等。书里没有 BPM、贝斯和旋律。
+- 鼓点数据核对自社区转录的 [dnvsfn/ableton-pocket-operations](https://github.com/dnvsfn/ableton-pocket-operations)，未逐页对照原书。
+- 模拟器只取通用风格型，没有采用书中以具体歌曲命名的鼓点。
+
+| 风格 | 底鼓 | 军鼓 / 拍手 | 镲 | 其他 |
+| --- | --- | --- | --- | --- |
+| UK Garage | 1、11 | 5、13 | 闭镲 3、7、11、15 | 响木 2、8、14 |
+| Reggaeton | 1、5、9、13 | 4、7、12、15 | 闭镲为八分音符 | — |
+| Bossa Nova | 1、4、5、8、9、12、13、16 | — | 十六分音符 | 响木 1、4、7、11、14 |
+| Techno | 1、5、9、13、15 | 5、13 | 闭镲 10，开镲 3、7、11、15 | — |
+| Dubstep | 1、4、7、11 | 9 | 闭镲 2、3、7、12、15，开镲 5、14 | — |
+
+### 4.5 速查与音色参考
 
 - [EP-133 K.O. II Cheat Sheet](https://ep133.joeyh.org/) / [GitHub](https://github.com/josephharrington/ep133-cheatsheet)：非官方速查表，覆盖固件 2.5 的组合键、模式、效果、采样和编曲流程，可搜索、可打印，适合放在机器旁边查。
 - [ep133-sounds 在线页](https://codejunkee1.github.io/ep133-sounds/) / [GitHub](https://github.com/codejunkee1/ep133-sounds)：一页列出全部出厂音色，方便给 A、B、C、D 组挑声音。
@@ -254,7 +269,7 @@
 
 ## 5. 和模拟器现有编曲实例对照
 
-模拟器「编曲实例」里已有 7 首原创示例和 2 首鼓谱改编示例（`composer.js`）。下面把外部模板和它们放在一起，方便比较同风格的不同写法：
+模拟器「编曲实例」里已有 7 首原创示例和 7 首鼓谱改编示例（`composer.js`）。下面把外部模板和它们放在一起，方便比较同风格的不同写法：
 
 | 风格 | 模拟器示例（BPM） | 模拟器鼓点（步） | 可对照的外部模板 |
 | --- | --- | --- | --- |
@@ -267,6 +282,11 @@
 | Drum & Bass | Switchback（172） | 底鼓 1、11；军鼓 5、13 | 4.1 Jungle / DnB；3.1 DnB 视频 |
 | Boom Bap | Dust Jacket（92） | 底鼓 1、7（轻）、9、15；开镲 11 | 4.1 Boom Bap |
 | Phonk | Night Shift（132） | 底鼓 1、4、7、9、12、15；牛铃 1、5、9、13 | 4.1 Phonk / Memphis |
+| UK Garage | Last Train（132） | 底鼓 1、11；军鼓 5、13；响木 2、8、14；带 swing | 4.4 UK Garage |
+| Reggaeton | Side Street（94） | 底鼓 1、5、9、13；军鼓 4、7、12、15 | 4.4 Reggaeton |
+| Bossa Nova | Slow Ferry（72） | 响木 1、4、7、11、14；无军鼓 | 4.4 Bossa Nova |
+| Techno | Concrete Hall（130） | 底鼓 1、5、9、13、15；开镲 3、7、11、15 | 4.4 Techno |
+| Dubstep | Underpass（140） | 底鼓 1、4、7、11；军鼓 9 | 4.4 Dubstep |
 
 ---
 
@@ -287,6 +307,7 @@
 
 - 如果要把外部模板加进模拟器，`composer.js` 的 `examples` 每一项需要 `title`、`style`、`bpm`、`kick`、`snare`、`hat`、`bass`、`lead`、`sample`、`roots`、`parts` 和中英 `tip`。外部鼓点模板只给了鼓，没有贝斯、旋律和分段，BPM 也没写，直接接入需要自己补这些字段。
 - **Boom Bap** 和 **Phonk** 的鼓点按 4.1 接入（[原模板许可](../beats-license.txt)）。92 和 132 BPM、贝斯、旋律、采样位置和分段均为本站试听编排，不代表来源给出的参数。
+- **UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep** 的鼓点按 4.4 接入，其余部分同样是本站试听编排。
 - 切到「编曲实例」，只保留主段的 A 组即可单听鼓点。再打开 B、C、D 组对照完整编排。
 
 ---

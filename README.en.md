@@ -39,12 +39,12 @@ Select **EN** in the upper right. You can switch languages mid-lesson without in
 
 ![Window Seat arrangement with group switches and bar counts](compose-en.png)
 
-- Open **Compose** to explore Lo-fi, House, Breakbeat, Trap, Dub, Synthwave, Drum & Bass, Boom Bap, or Phonk. Each track is synthesized locally. Select **View the 16-step recipe** to recreate it. **My beat** uses a snapshot of your loop from when you opened Compose.
+- Open **Compose** to explore Lo-fi, House, Breakbeat, Trap, Dub, Synthwave, Drum & Bass, Boom Bap, Phonk, UK Garage, Reggaeton, Bossa Nova, Techno, or Dubstep. Each track is synthesized locally. Select **View the 16-step recipe** to recreate it. **My beat** uses a snapshot of your loop from when you opened Compose.
 - Choose an audio file you have permission to use (up to 50 MB). Set a start time and duration in seconds, up to 15 seconds. Preview the clip, save it as a WAV, or assign it to D1 in the arrangement copy. Your original loop stays intact.
 - Choose active groups and bar counts for each section. Export a stereo 44.1 kHz, 16-bit PCM WAV with a 1.5-second fade at the end. Save before refreshing.
 - The Mac hardware guide covers USB, 3.5 mm and file transfers, scene arrangement, and QuickTime recording. The app cannot automatically capture system audio, read hardware projects, or erase your EP–133.
 
-The [reference library](docs/ep133-arrangement-examples.md) (Chinese) includes guides, performances and drum patterns. Dust Jacket and Night Shift adapt drum patterns from [DannyDesert/EP133-skill](https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md) ([MIT](beats-license.txt)). Tempo, instruments and song sections were added for the simulator.
+The [reference library](docs/ep133-arrangement-examples.md) (Chinese) includes guides, performances and drum patterns. Dust Jacket and Night Shift adapt drum patterns from [DannyDesert/EP133-skill](https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md) ([MIT](beats-license.txt)). UK Garage, Reggaeton, Bossa Nova, Techno, Dubstep and nine Pocket Operator examples adapt patterns from [Pocket Operations](https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html) by Paul Wenzel ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Tempo, instruments and song sections were added for the simulator.
 
 ## Simulation scope
 
