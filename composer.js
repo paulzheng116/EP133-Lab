@@ -29,7 +29,28 @@ const examples=[
   {title:'Concrete Hall',style:'Techno',template:'pocket',bpm:130,leadVoice:15,clipVoice:16,kick:[1,5,9,13,15],snare:[5,13],hat:[10],openHat:[3,7,11,15],bass:[[3,0],[7,0],[8,12],[11,0],[15,0],[16,12]],lead:[[1,12],[4,12],[7,15],[10,12],[13,19],[16,10]],sample:[4,14],roots:[0,0,0,-5],parts:['A','ABD','ABCD','AC'],
     tip:['旋律每三步响一次，和四拍底鼓慢慢错开。根音几乎不动，靠开关各组来推进。','The lead repeats every three steps and drifts against the four-on-the-floor kick. The root barely moves, so build by switching groups on and off.']},
   {title:'Underpass',style:'Dubstep',template:'pocket',bpm:140,clipVoice:7,kick:[1,4,7,11],snare:[9],hat:[2,3,7,12,15],openHat:[5,14],bass:[[1,0],[4,12],[6,0],[9,7],[11,0],[14,12]],lead:[[1,19],[8,14],[12,12]],sample:[6,16],roots:[0,0,-4,-2],parts:['CD','AB','ABCD','BD'],
-    tip:['军鼓只有第 9 步一下，听起来像 70 BPM。镲故意不均匀，空出来的位置留给贝斯。','A single snare on step 9 makes it feel like 70 BPM. The hats are uneven on purpose, leaving gaps for the bass.']}
+    tip:['军鼓只有第 9 步一下，听起来像 70 BPM。镲故意不均匀，空出来的位置留给贝斯。','A single snare on step 9 makes it feel like 70 BPM. The hats are uneven on purpose, leaving gaps for the bass.']},
+  {title:'Arcade Row',style:'Electro',template:'pocket',bpm:116,leadVoice:15,clipVoice:10,kick:[1,7,12,14],snare:[5,13],hat:[1,3,5,7,9,11,13,15],bass:[[1,0],[4,12],[7,0],[10,12],[12,0],[15,7]],lead:[[1,12],[4,19],[7,24],[9,19],[12,14],[15,12]],sample:[3,6,11],roots:[0,0,3,-2],parts:['AD','ABD','ABCD','AB'],
+    tip:['第 9 步没有底鼓，第二、三声推到第 7、12 步，听起来像机器在抢拍。D1 是牛铃，专门填底鼓之间的空。','There is no kick on step 9. The next hits land on 7 and 12, so the machine seems to rush. D1 is a cowbell that fills the gaps.']},
+  {title:'Quick Feet',style:'Footwork',template:'pocket',bpm:160,clipVoice:15,kick:[1,4,7,9,12,15],snare:[13],hat:[3,7,8,11,15],rim:Array.from({length:16},(_,i)=>i+1),bass:[[1,0],[7,12],[12,0]],lead:[[1,19],[6,14],[11,12]],sample:[2,5,8,14],roots:[0,-4,3,-2],parts:['CD','ACD','ABCD','AD'],
+    tip:['底鼓按 3、3、2 分组，每小节走两遍，响木铺满十六分。军鼓只有第 13 步一下，速度很快却显得空。','The kick groups steps as 3, 3, 2 twice per bar while the rim fills every sixteenth. One snare on step 13 keeps it open despite the speed.']},
+  {title:'Green Line',style:'Jungle',template:'pocket',bpm:165,leadVoice:15,clipVoice:16,kick:[1,3,11],snare:[5,8,10,15],soft:[8,10],hat:[1,3,5,7,9,11,13,15],openHat:[1],bass:[[1,0],[7,7],[11,0],[14,12]],lead:[[3,19],[8,14],[12,12]],sample:[1],roots:[0,0,-4,-2],parts:['CD','AB','ABCD','AD'],
+    tip:['第 8、10 步是轻军鼓，第 15 步是重的，像把一段鼓切碎再拼起来。贝斯只弹四下，速度感全靠鼓。','Snares on 8 and 10 are soft and the one on 15 is loud, like a chopped break. The bass plays only four notes and leaves the speed to the drums.']},
+  {title:'Corner Table',style:'Rumba',template:'pocket',bpm:98,clipVoice:7,kick:[1,4,5,8,9,12,13,16],ghost:[4,8,12,16],snare:[],hat:Array.from({length:16},(_,i)=>i+1),rim:[1,4,8,11,13],bass:[[4,7],[7,12],[12,7],[15,12]],lead:[[1,12],[3,19],[4,24],[6,19],[8,17],[11,19],[12,24],[14,19]],sample:[7,8,15,16],roots:[0,5,-5,5],parts:['CD','ACD','ABCD','AD'],
+    tip:['响木敲 rumba clave：第 1、4、8、11、13 步。贝斯避开第 1 步，总是提前进来，D1 的高嗵鼓在后面接话。','The rim plays the rumba clave on 1, 4, 8, 11 and 13. The bass avoids step 1 and always comes in early, answered by the high tom on D1.']},
+  {title:'Neon Exit',style:'New Wave',template:'pocket',bpm:126,leadVoice:15,clipVoice:16,kick:[1,7,9,10],snare:[5,13],hat:Array.from({length:16},(_,i)=>i+1),openHat:[3],bass:[[1,0],[3,0],[5,0],[7,0],[9,0],[11,0],[13,0],[15,7]],lead:[[1,24],[5,19],[7,14],[11,12],[13,14]],sample:[1,9],roots:[0,-4,3,-2],parts:['BD','AB','ABCD','BC'],
+    tip:['贝斯八分音符一路直推，几乎只弹根音。第 9、10 步两声底鼓连打，是整个节奏的记忆点。','The bass drives straight eighths and barely leaves the root. The double kick on 9 and 10 is the hook of the beat.']},
+  // Original arrangements on common genre rhythms (see docs/ep133-arrangement-examples.md). snare2 replaces snare in even bars.
+  {title:'Rooftop Gate',style:'Jersey Club',fill:false,bpm:136,leadVoice:15,clipVoice:15,kick:[1,5,9,12,15],snare:[9,12],hat:[3,7,11,15],bass:[[1,0],[9,0],[12,7],[15,12]],lead:[[1,19],[4,14],[7,12],[11,14],[15,19]],sample:[2,4,7,10],roots:[0,-4,3,-2],parts:['CD','AD','ABCD','AC'],
+    tip:['前半小节底鼓踩正拍，后半突然变成第 9、12、15 步的三连跳。先拍手数准这五下，再打开其他组。','The kick walks on the beat, then skips across 9, 12 and 15. Clap those five hits first, then switch the other groups on.']},
+  {title:'Grey Morning',style:'Drill',fill:false,bpm:142,leadVoice:15,clipVoice:16,kick:[1,8,11],snare:[9],snare2:[13],hat:[1,4,7,9,12,15],bass:[[1,0],[7,0],[11,12],[14,7]],lead:[[1,19],[4,15],[7,12],[12,15]],sample:[1],roots:[0,0,-5,-5],parts:['CD','ABC','ABCD','CD'],
+    tip:['军鼓两小节一轮：单数小节在第 9 步，双数小节推迟到第 13 步。镲按 3、3、2 走，整体像慢了一半。','The snare takes two bars to repeat: step 9 in odd bars, then late on 13 in even bars. Hats count 3, 3, 2 and the whole beat feels half speed.']},
+  {title:'Sunday Yard',style:'Amapiano',fill:false,bpm:112,clipVoice:16,kick:[1,5,9,13],ghost:[1,5,9,13],snare:[],hat:Array.from({length:16},(_,i)=>i+1),openHat:[3,7,11,15],rim:[4,7,12,15],bass:[[1,0],[4,0],[8,7],[11,0],[14,12]],lead:[[3,19],[7,14],[12,12]],sample:[1,7],roots:[0,-4,3,-2],parts:['CD','ACD','ABCD','AD'],
+    tip:['底鼓放轻，把低音让给 B 组的切分贝斯，它模仿 log drum。闭镲代替沙锤铺满十六分，前奏和主段都先不放贝斯。','Keep the kick soft and leave the low end to the syncopated bass in group B, which stands in for the log drum. Hats play the shaker part, and the bass waits until the hook.']},
+  {title:'Market Day',style:'Afrobeats',fill:false,swing:.12,bpm:104,leadVoice:15,clipVoice:16,kick:[1,7,11],snare:[],hat:[1,3,6,8,11,14],rim:[1,4,7,11,13],bass:[[1,0],[4,0],[7,7],[11,12],[14,7]],lead:[[2,19],[4,14],[7,12],[10,14],[13,19],[15,24]],sample:[5,13],roots:[0,-4,-2,3],parts:['CD','AD','ABCD','AC'],
+    tip:['响木敲 3-2 son clave：第 1、4、7、11、13 步，底鼓只在其中三处跟上。偶数步略微延后，别卡得太死。','The rim plays the 3-2 son clave on 1, 4, 7, 11 and 13, and the kick joins three of those hits. Even steps land a touch late to keep it loose.']},
+  {title:'Mirror Ball',style:'Disco',bpm:118,clipVoice:16,kick:[1,5,9,13],snare:[5,13],hat:[1,5,9,13],openHat:[3,7,11,15],bass:[[1,0],[3,12],[5,0],[7,12],[9,0],[11,12],[13,7],[15,12]],lead:[[1,19],[4,24],[7,19],[10,14],[13,12]],sample:[4,7,12,15],roots:[0,5,-2,3],parts:['AD','AB','ABCD','AD'],
+    tip:['底鼓踩四拍，开镲落在每两拍中间，贝斯在高低八度之间跳。D1 的短和弦模仿节奏吉他。','The kick marks every beat, the open hat lands between them and the bass jumps octaves. Short chords on D1 stand in for a rhythm guitar.']}
 ]
 const credits={
   skill:'<a href="https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md" target="_blank" rel="noopener">DannyDesert/EP133-skill</a>',
@@ -96,6 +117,9 @@ function excerpt(buffer,start,length){
   }
   return copy
 }
+// Whole four-bar phrases per section. Faster songs get more so every example runs past 40 seconds.
+const lengths=[[4,4,4,4],[4,4,8,4],[4,8,8,4],[8,8,8,4],[8,8,8,8]]
+const barsFor=bpm=>lengths.find(x=>x.reduce((a,b)=>a+b)*240/bpm>40)
 function project(index){
   const own=index===examples.length
   const ex=own?{title:t('当前节奏','My beat'),bpm:song.bpm,parts:['ABCD','ABCD','ABCD','ABCD'],sample:[1]}:examples[index]
@@ -105,8 +129,9 @@ function project(index){
     mix.banks[3]['1']={voice:ex.clipVoice,pitch:0,amp:.52}
     mix.level=[.82,.72,.53,.68];mix.send=[0,0,.22,.12]
   }
-  return {index,own,ex,mix,parts:ex.parts.map(groups=>({groups,bars:own?1:4}))}
+  return {index,own,ex,mix,parts:ex.parts.map((groups,i)=>({groups,bars:own?1:barsFor(ex.bpm)[i]}))}
 }
+const hasFill=ex=>!ex.template&&ex.fill!==false
 function composeBar(pr,section,bar){
   const {own,ex,mix,parts}=pr
   const active=g=>parts[section].groups.includes(bankNames[g])
@@ -121,19 +146,19 @@ function composeBar(pr,section,bar){
   ex.kick.forEach(s=>note(s,0,1,0,[].concat(ex.ghost).includes(s) ? .42:1))
   ex.openHat?.forEach(s=>note(s,0,6,0,.8))
   ex.bell?.forEach(s=>note(s,0,0,0,.62))
-  ex.rim?.forEach(s=>note(s,0,8,0,.7))
-  ex.snare.forEach(s=>note(s,0,2,0,.77))
+  ex.rim?.forEach(s=>note(s,0,8,0,ex.rim.length>8?.35:.7))
+  ;(bar%2&&ex.snare2||ex.snare).forEach(s=>note(s,0,2,0,ex.soft?.includes(s)?.36:.77))
   ex.hat.forEach((s,i)=>note(s,0,3,0,i%2?.45:.68))
   ex.bass.forEach(([s,o])=>note(s,1,1,o+root))
   ex.lead.forEach(([s,o])=>note(s,2,1,o+root-12,.78))
   ex.sample.forEach(s=>note(s,3,1,0,.84))
-  if(!ex.template&&bar===parts[section].bars-1&&section<3){note(15,0,2,0,.32);note(16,0,2,0,.5)}
+  if(hasFill(ex)&&bar===parts[section].bars-1&&section<3){note(15,0,2,0,.32);note(16,0,2,0,.5)}
   return notes
 }
 async function renderSong(pr){
   const seconds=240/pr.mix.bpm
   const bars=pr.parts.reduce((sum,row)=>sum+row.bars,0)
-  const length=Math.ceil((bars*seconds+1.5)*rate)
+  const frames=Math.round(bars*seconds*rate),length=frames+Math.ceil(1.5*rate)
   const ctx=new OfflineAudioContext(2,length,rate)
   const engine=Object.create(audio)
   engine.ctx=null;engine.mix=cloneSong(pr.mix)
@@ -142,10 +167,12 @@ async function renderSong(pr){
   let at=0,hits=0
   pr.parts.forEach((part,i)=>{
     for(let bar=0;bar<part.bars;bar++){
-      for(const n of composeBar(pr,i,bar)){
-        engine.play(n.g,n.p,n.o,n.v,at+n.step*seconds/16)
-        hits++
-      }
+      const start=at,notes=composeBar(pr,i,bar)
+      const add=()=>notes.forEach(n=>engine.play(n.g,n.p,n.o,n.v,start+n.step*seconds/16))
+      hits+=notes.length
+      // Queue one bar at a time where supported. Rendering slows down with every note waiting.
+      if(start&&ctx.suspend)ctx.suspend(start-.05).then(()=>{add();ctx.resume()})
+      else add()
       at+=seconds
     }
   })
@@ -164,25 +191,69 @@ async function renderSong(pr){
     const data=output.getChannelData(ch)
     for(let i=0;i<data.length;i++)data[i]*=Math.min(1,.93/peak)
   }
-  return wav(output)
+  return {output,frames}
 }
-let projects=[],selection=0,sourceFile=null,sourceName='',generation=0,previewUrl,trackBlob
+// Play the song in a gapless loop. Each ending rings out over the start of the next pass.
+let player=null
+function startSong(pr,at=0){
+  const {output,frames}=track,tail=output.length-frames
+  stopSong()
+  $('mixPlayer').pause();$('mixPlayer').hidden=true
+  audio.start()
+  if(!track.loop){
+    track.loop=new AudioBuffer({length:output.length,sampleRate:rate,numberOfChannels:2})
+    for(let ch=0;ch<2;ch++){
+      const data=track.loop.getChannelData(ch)
+      data.set(output.getChannelData(ch))
+      for(let i=0;i<tail;i++)data[frames+i]+=data[i]
+    }
+  }
+  const ctx=audio.ctx,node=ctx.createBufferSource(),length=frames/rate
+  node.buffer=track.loop;node.loop=true
+  node.loopStart=tail/rate;node.loopEnd=output.length/rate
+  node.connect(ctx.destination);node.start(0,at)
+  const names=sectionNames(),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+  const began=ctx.currentTime-at
+  function show(){
+    const now=Math.max(0,ctx.currentTime-began)%length
+    let bar=now*pr.mix.bpm/240,part=0
+    while(part<3&&bar>=pr.parts[part].bars)bar-=pr.parts[part++].bars
+    if(!player.held)$('seek').value=now
+    $('clock').textContent=names[part]+' · '+clock(now)+' / '+clock(length)
+  }
+  player={node,timer:setInterval(show,200)}
+  $('seek').max=length;$('player').hidden=false
+  $('listen').innerHTML=icon('Square')+t('停止','Stop')
+  show()
+}
+function stopSong(){
+  if(!player)return
+  clearInterval(player.timer)
+  player.node.stop()
+  player=null
+  $('player').hidden=true
+  $('listen').innerHTML=icon('Play')+t('试听成曲','Preview song')
+}
+const sectionNames=()=>t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
+let projects=[],selection=0,sourceFile=null,sourceName='',generation=0,previewUrl,track
 function clearPreview(){
   generation++
   if($('mixPlayer')){
+    stopSong()
     $('mixPlayer').pause();$('mixPlayer').removeAttribute('src');$('mixPlayer').hidden=true
     $('status').textContent=''
     $('listen').disabled=$('exportWav').disabled=false
   }
-  trackBlob=null
+  track=null
   if(previewUrl)URL.revokeObjectURL(previewUrl)
   previewUrl=null
 }
-function playBlob(blob,loop=false){
+function playBlob(blob){
   const el=$('mixPlayer')
+  stopSong()
   el.pause()
   if(previewUrl)URL.revokeObjectURL(previewUrl)
-  previewUrl=URL.createObjectURL(blob);el.src=previewUrl;el.loop=loop;el.hidden=false
+  previewUrl=URL.createObjectURL(blob);el.src=previewUrl;el.hidden=false
   el.play().catch(()=>{})
 }
 function recipe(pr){
@@ -195,13 +266,13 @@ function recipe(pr){
   if(ex.rim)extra.push([t('A8 响木','A8 Rim'),ex.rim.join(' · ')])
   const credit=ex.template?'<p class="caption">'+t('鼓谱改编自','Drum pattern adapted from')+' '+credits[ex.template]+t('。速度、配器与分段为本站示范。','. Tempo, instrumentation and sections are simulator examples.')+'</p>':''
   return '<p>'+t(...ex.tip)+'</p><details><summary>'+t('查看 16 步谱例','View the 16-step recipe')+'</summary><dl>'+
-    [[t('A1 底鼓','A1 Kick'),ex.kick.join(' · ')],[t('A2 军鼓','A2 Snare'),ex.snare.join(' · ')],[t('A3 闭镲','A3 Hat'),ex.hat.join(' · ')],...extra,[t('B 贝斯','B Bass'),steps(ex.bass)],[t('C 旋律','C Lead'),steps(ex.lead.map(([s,n])=>[s,n-12]))],[t('D1 采样','D1 Sample'),ex.sample.join(' · ')]].filter(row=>row[1]).map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')+
+    [[t('A1 底鼓','A1 Kick'),ex.kick.join(' · ')],[t('A2 军鼓','A2 Snare'),ex.snare.join(' · ')+(ex.snare2?t('（双数小节 ',' (even bars ')+ex.snare2.join(' · ')+t('）',')'):'')],[t('A3 闭镲','A3 Hat'),ex.hat.join(' · ')],...extra,[t('B 贝斯','B Bass'),steps(ex.bass)],[t('C 旋律','C Lead'),steps(ex.lead.map(([s,n])=>[s,n-12]))],[t('D1 采样','D1 Sample'),ex.sample.join(' · ')]].filter(row=>row[1]).map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')+
     '</dl><p>'+t('数字是第几步，括号是相对根音的半音数。B、C 每四小节依次移调 ','Numbers are steps, with pitch in semitones in parentheses. B and C transpose every four bars by ')+ex.roots.join(' / ')+t(' 半音。每段重新计数。',' semitones. Restart the cycle in each section.')+
-    (ex.template?'':t('前三段的末小节在 15、16 步加轻军鼓。',' The first three sections add soft snares on steps 15 and 16 of the last bar.'))+'</p>'+credit+'</details>'
+    (!hasFill(ex)?'':t('前三段的末小节在 15、16 步加轻军鼓。',' The first three sections add soft snares on steps 15 and 16 of the last bar.'))+'</p>'+credit+'</details>'
 }
 function showComposer(){
   const pr=projects[selection],ex=pr.ex
-  const sectionNames=t(['前奏','主段','高潮','尾奏'],['Intro','Verse','Hook','Outro'])
+  const names=sectionNames()
   clearPreview()
   $('arranger').innerHTML='<div class="songTabs">'+projects.map((x,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===selection)+'">'+(x.own?t('当前节奏','My beat'):x.ex.style)+'</button>').join('')+'</div>'+
     '<div class="songName"><h2>'+ (pr.own?t('当前节奏','My beat'):ex.title)+'</h2><strong>'+ex.bpm+' BPM</strong></div>'+recipe(pr)+macGuide()+
@@ -213,10 +284,11 @@ function showComposer(){
     '<p id="activeClip"></p><button id="removeClip" hidden>'+t('还原 D1','Restore D1')+'</button></div>'+
     '<div class="songName"><strong>'+t('02　编排歌曲','02　Arrange')+'</strong><output id="length"></output></div>'+
     '<div id="arrange"><span></span>'+t(['A 鼓','B 贝斯','C 旋律','D 采样','小节'],['A Drums','B Bass','C Lead','D Clip','Bars']).map((s,i)=>'<small>'+(pr.own&&i<4?bankNames[i]:s)+'</small>').join('')+
-    pr.parts.map(({groups,bars},i)=>'<span>'+sectionNames[i]+'</span>'+[...bankNames].map(g=>'<button data-part="'+i+'" data-group="'+g+'" aria-label="'+sectionNames[i]+' '+g+'" aria-pressed="'+groups.includes(g)+'">'+g+'</button>').join('')+
-    '<select data-bars="'+i+'" aria-label="'+sectionNames[i]+t('小节数',' bars')+'">'+[0,1,2,3,4,6,8].map(n=>'<option '+(bars===n?'selected':'')+'>'+n+'</option>').join('')+'</select>').join('')+
+    pr.parts.map(({groups,bars},i)=>'<span>'+names[i]+'</span>'+[...bankNames].map(g=>'<button data-part="'+i+'" data-group="'+g+'" aria-label="'+names[i]+' '+g+'" aria-pressed="'+groups.includes(g)+'">'+g+'</button>').join('')+
+    '<select data-bars="'+i+'" aria-label="'+names[i]+t('小节数',' bars')+'">'+[0,1,2,3,4,6,8].map(n=>'<option '+(bars===n?'selected':'')+'>'+n+'</option>').join('')+'</select>').join('')+
     '</div><p class="caption">'+t('点亮的组参与演奏。0 小节跳过该段。内容仅在本页保留，不改动原始循环。','Lit groups play. Set bars to 0 to skip a section. Edits stay on this page and leave your original loop intact.')+'</p>'+
     '<div id="bounce"><button id="listen" class="primary">'+icon('Play')+t('试听成曲','Preview song')+'</button><button id="exportWav" class="primary">'+t('导出 WAV','Export WAV')+'</button></div>'+
+    '<div id="player" hidden><input id="seek" type="range" min="0" step="0.01" aria-label="'+t('播放位置','Playback position')+'"><output id="clock"></output></div>'+
     '<div id="status" role="status"></div><audio id="mixPlayer" controls hidden></audio>'
   function changed(){
     clearPreview()
@@ -273,17 +345,19 @@ function showComposer(){
     $('listen').disabled=$('exportWav').disabled=true
     $('status').textContent=t('正在合成…','Rendering…')
     try{
-      const blob=trackBlob||await renderSong(pr)
+      const result=track||await renderSong(pr)
       if(token!==generation||$('arranger').hidden)return
-      trackBlob=blob
-      if(save)downloadWav(blob,'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
-      else playBlob(blob,true)
-      $('status').textContent=t('立体声 WAV · 44.1 kHz / 16 位 · 包含 1.5 秒尾音','Stereo WAV · 44.1 kHz / 16-bit · 1.5 s tail')
+      track=result
+      if(save)downloadWav(wav(track.output),'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
+      else startSong(pr)
+      $('status').textContent=!save?'':t('立体声 WAV · 44.1 kHz / 16 位 · 包含 1.5 秒尾音','Stereo WAV · 44.1 kHz / 16-bit · 1.5 s tail')
     }catch(error){
       if(token===generation)$('status').textContent=error.message==='empty'?t('没有可听的音符。请检查组开关、小节数和原循环。','No audible notes. Check groups, bars and the source loop.'):t('无法合成，试试减少小节数。','Could not render. Try fewer bars.')
     }finally{if(token===generation)$('listen').disabled=$('exportWav').disabled=false}
   }
-  $('listen').onclick=()=>output(false)
+  $('listen').onclick=()=>player?stopSong():output(false)
+  $('seek').oninput=()=>{player.held=true}
+  $('seek').onchange=e=>startSong(pr,+e.target.value)
   $('exportWav').onclick=()=>output(true)
 }
 $('compose').onclick=()=>{

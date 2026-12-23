@@ -3,7 +3,7 @@
 > 搜集日期：2026-12-20（新加坡时间）
 > 用途：给 EP-133 模拟器的「编曲实例」和真机练习提供可拆解的编曲参考。
 > 原则：只收录能打开、能核对的来源；来源里没有写的 BPM、分组或 Pattern 一律不补。凡是本文作者根据来源整理出的练习步骤，都标注「整理建议」。
-> [打开模拟器](https://paulzheng116.github.io/TE-Simulator/) → 编曲实例。7 首原创示例和 7 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
+> [打开模拟器](https://paulzheng116.github.io/TE-Simulator/) → 编曲实例。12 首原创示例和 12 首鼓谱改编示例均在 `composer.js` 的 `examples` 数组中。
 
 ## 目录
 
@@ -257,8 +257,27 @@
 | Bossa Nova | 1、4、5、8、9、12、13、16 | — | 十六分音符 | 响木 1、4、7、11、14 |
 | Techno | 1、5、9、13、15 | 5、13 | 闭镲 10，开镲 3、7、11、15 | — |
 | Dubstep | 1、4、7、11 | 9 | 闭镲 2、3、7、12、15，开镲 5、14 | — |
+| Electro | 1、7、12、14 | 5、13 | —（八分闭镲为本站补充） | — |
+| Footwork | 1、4、7、9、12、15 | 13 | 闭镲 3、7、8、11、15 | 响木铺满十六分 |
+| Jungle | 1、3、11 | 5、8、10、15 | 闭镲为八分音符，开镲 1 | — |
+| Rumba | 1、4、5、8、9、12、13、16 | — | 十六分音符 | 响木 1、4、8、11、13 |
+| New Wave | 1、7、9、10 | 5、13 | 闭镲为十六分音符，开镲 3 | — |
 
-### 4.5 速查与音色参考
+### 4.5 风格教程：Jersey Club、Drill、Amapiano、Afrobeats、Disco
+
+这五首是本站原创编排，只参考教程里的常见节奏特征，不是任何一篇教程的完整转录。
+
+| 风格 | 来源里写明的 | 本站自行决定的 |
+| --- | --- | --- |
+| Jersey Club | [Native Instruments](https://blog.native-instruments.com/jersey-club/)：130–140 BPM；底鼓为两个四分、两个附点八分、一个八分，即第 1、5、9、12、15 步；军鼓 9、12 | 闭镲、贝斯、旋律 |
+| Drill | [Native Instruments](https://blog.native-instruments.com/drill)：146 BPM；镲从第 1、4、7 步起按 3、3、2 分组；军鼓第一小节在第 3 拍，第二小节在第 4 拍 | 底鼓 1、8、11，142 BPM |
+| Amapiano | [Beats To Rap On](https://beatstorapon.com/blog/how-to-make-amapiano-beat/)：108–115 BPM；收敛的四拍底鼓；十六分沙锤；反拍开镲 | 响木和切分贝斯的步位 |
+| Afrobeats | [Audeobox](https://www.audeobox.com/learn/fl-studio/how-to-make-afrobeats-in-fl-studio/)：底鼓落在第 1 拍、第 2 拍后半拍，并以 clave 作主线 | 响木用传统 3-2 son clave（1、4、7、11、13），底鼓 1、7、11 |
+| Disco | [Soundbrenner](https://www.soundbrenner.com/blogs/articles/disco-beat)：四拍底鼓；军鼓第 2、4 拍；反拍开镲 | 八度贝斯、短和弦 |
+
+各家教程的步位并不统一，例如 Audeobox 写的 clave 位置就和传统 son clave 不同。
+
+### 4.6 速查与音色参考
 
 - [EP-133 K.O. II Cheat Sheet](https://ep133.joeyh.org/) / [GitHub](https://github.com/josephharrington/ep133-cheatsheet)：非官方速查表，覆盖固件 2.5 的组合键、模式、效果、采样和编曲流程，可搜索、可打印，适合放在机器旁边查。
 - [ep133-sounds 在线页](https://codejunkee1.github.io/ep133-sounds/) / [GitHub](https://github.com/codejunkee1/ep133-sounds)：一页列出全部出厂音色，方便给 A、B、C、D 组挑声音。
@@ -269,7 +288,7 @@
 
 ## 5. 和模拟器现有编曲实例对照
 
-模拟器「编曲实例」里已有 7 首原创示例和 7 首鼓谱改编示例（`composer.js`）。下面把外部模板和它们放在一起，方便比较同风格的不同写法：
+模拟器「编曲实例」里已有 12 首原创示例和 12 首鼓谱改编示例（`composer.js`）。下面把外部模板和它们放在一起，方便比较同风格的不同写法：
 
 | 风格 | 模拟器示例（BPM） | 模拟器鼓点（步） | 可对照的外部模板 |
 | --- | --- | --- | --- |
@@ -287,6 +306,16 @@
 | Bossa Nova | Slow Ferry（72） | 响木 1、4、7、11、14；无军鼓 | 4.4 Bossa Nova |
 | Techno | Concrete Hall（130） | 底鼓 1、5、9、13、15；开镲 3、7、11、15 | 4.4 Techno |
 | Dubstep | Underpass（140） | 底鼓 1、4、7、11；军鼓 9 | 4.4 Dubstep |
+| Electro | Arcade Row（116） | 底鼓 1、7、12、14；军鼓 5、13 | 4.4 Electro；3.1 electro 视频 |
+| Footwork | Quick Feet（160） | 底鼓 1、4、7、9、12、15；军鼓 13 | 4.4 Footwork |
+| Jungle | Green Line（165） | 底鼓 1、3、11；军鼓 5、8（轻）、10（轻）、15 | 4.4 Jungle；4.1 Jungle / DnB |
+| Rumba | Corner Table（98） | 响木 1、4、8、11、13；无军鼓 | 4.4 Rumba |
+| New Wave | Neon Exit（126） | 底鼓 1、7、9、10；军鼓 5、13 | 4.4 New Wave |
+| Jersey Club | Rooftop Gate（136） | 底鼓 1、5、9、12、15；军鼓 9、12 | 4.5 Jersey Club |
+| Drill | Grey Morning（142） | 底鼓 1、8、11；军鼓 9 与 13 逐小节交替 | 4.5 Drill |
+| Amapiano | Sunday Yard（112） | 轻底鼓 1、5、9、13；响木 4、7、12、15；无军鼓 | 4.5 Amapiano |
+| Afrobeats | Market Day（104） | 底鼓 1、7、11；响木 1、4、7、11、13；无军鼓 | 4.5 Afrobeats |
+| Disco | Mirror Ball（118） | 底鼓 1、5、9、13；军鼓 5、13；开镲 3、7、11、15 | 4.5 Disco |
 
 ---
 
@@ -307,7 +336,8 @@
 
 - 如果要把外部模板加进模拟器，`composer.js` 的 `examples` 每一项需要 `title`、`style`、`bpm`、`kick`、`snare`、`hat`、`bass`、`lead`、`sample`、`roots`、`parts` 和中英 `tip`。外部鼓点模板只给了鼓，没有贝斯、旋律和分段，BPM 也没写，直接接入需要自己补这些字段。
 - **Boom Bap** 和 **Phonk** 的鼓点按 4.1 接入（[原模板许可](../beats-license.txt)）。92 和 132 BPM、贝斯、旋律、采样位置和分段均为本站试听编排，不代表来源给出的参数。
-- **UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep** 的鼓点按 4.4 接入，其余部分同样是本站试听编排。
+- **UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep、Electro、Footwork、Jungle、Rumba、New Wave** 的鼓点按 4.4 接入，其余部分同样是本站试听编排。
+- 试听会循环播放，尾音叠进下一遍开头。新增示例时，让尾奏和前奏至少共用一组，接回开头才不突兀。
 - 切到「编曲实例」，只保留主段的 A 组即可单听鼓点。再打开 B、C、D 组对照完整编排。
 
 ---
@@ -319,5 +349,7 @@
 - 官网：guides/ep-133 及其 get-started、workflow、modes、buttons-and-combos、effects、play-and-record、functions、how-to、whats-new 页面；apps/ep-sample-tool；products/ep-133；downloads/ep-133。
 - GitHub / 项目页：DannyDesert/EP133-skill 及其 sample-beats.md；kip666/ep133-jam-generator；Choom-engineering/sequenceur-libre-ep133 及在线版；josephharrington/ep133-cheatsheet 及 ep133.joeyh.org；codejunkee1/ep133-sounds 及在线页；bnjreece/awesome-te；phones24/ep133-export-to-daw；ZacharySBrown/ep133-ppak；garrettjwilke/ep_133_sample_tool。
 - X：第 3 节全部 24 条帖子都通过 X 接口按 ID 读取确认存在，作者和原文一致。
+
+2026-12-23 补充第 4.5 节的 5 个教程链接，均读取过正文。当天复查时 Beats To Rap On 和 Audeobox 返回 200，Native Instruments 和 Soundbrenner 改为拒绝 curl（403），请用浏览器打开。
 
 已排除：`guides/ep-133/sounds`、`guides/ep-133/factory-projects` 返回 404，不存在。

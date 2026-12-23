@@ -234,7 +234,11 @@ summary{cursor:pointer;font-weight:600}
 #content #arrange button{font-family:var(--mono)}
 #bounce{margin-top:13px}#status{padding-top:8px;color:#666}
 #mixPlayer{margin-top:8px;width:100%;height:40px}
-@media(max-width:660px){.songTabs{grid-template-columns:repeat(2,1fr)}}
+#player{display:flex;align-items:center;gap:12px;margin-top:12px}
+#player[hidden]{display:none}
+#seek{flex:1;min-width:0;padding:0;accent-color:#dc4811}
+#clock{font:12px var(--mono);white-space:nowrap}
+@media(max-width:660px){.songTabs{grid-template-columns:repeat(3,1fr)}#arranger .songTabs button{padding-inline:2px;font-size:12px}}
 @media(max-width:550px){
  .composer{padding:12px;margin:12px auto}
  #arrange{gap:3px;font-size:11px}#arrange small{font-size:9px}

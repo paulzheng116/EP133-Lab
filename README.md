@@ -39,11 +39,11 @@
 
 ![编曲实例，Window Seat 的分段与分组设置](compose.png)
 
-- 「编曲实例 / Compose」提供 Lo-fi、House、Breakbeat、Trap、Dub、Synthwave、Drum & Bass、Boom Bap、Phonk、UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep 和当前节奏。十四个示例均为本地合成的短曲，打开「查看 16 步谱例」可以跟着重建。切换到「当前节奏」时以切入顶部编曲标签时的网页循环为准。
+- 「编曲实例 / Compose」提供 Lo-fi、House、Breakbeat、Trap、Dub、Synthwave、Drum & Bass、Boom Bap、Phonk、UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep、Electro、Footwork、Jungle、Rumba、New Wave、Jersey Club、Drill、Amapiano、Afrobeats、Disco 和当前节奏。二十四个示例均为本地合成，每首 40 秒以上，试听时首尾相接循环播放。打开「查看 16 步谱例」可以跟着重建。切换到「当前节奏」时以切入顶部编曲标签时的网页循环为准。
 - 选择有使用权的 Mac 音频（最多 50 MB），按秒设置起点和长度（最多 15 秒）。可以试听、保存采样 WAV，或放到编曲副本的 D1。更换 D1 不会改动原循环。每段分别开关组并选小节数。导出立体声 44.1 kHz / 16-bit PCM WAV，末尾留出 1.5 秒淡出。刷新页面前请先保存。
 - 点击「真机教程」查看 USB、3.5 mm 和文件传样路线，以及场景编排和 QuickTime 录音方法。网页不会自动抓取系统声音、读取真机项目或替你清空 EP-133。
 
-[编曲参考库](docs/ep133-arrangement-examples.md)收录官方教程、演奏视频和鼓谱。Dust Jacket 与 Night Shift 的鼓点改编自 [DannyDesert/EP133-skill](https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md)（[MIT](beats-license.txt)）。UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep，以及 PO 系列新增的九个示例，鼓点改编自 Paul Wenzel 的 [Pocket Operations](https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。速度、配器和分段由模拟器补充。
+[编曲参考库](docs/ep133-arrangement-examples.md)收录官方教程、演奏视频和鼓谱。Dust Jacket 与 Night Shift 的鼓点改编自 [DannyDesert/EP133-skill](https://github.com/DannyDesert/EP133-skill/blob/main/references/sample-beats.md)（[MIT](beats-license.txt)）。UK Garage、Reggaeton、Bossa Nova、Techno、Dubstep、Electro、Footwork、Jungle、Rumba、New Wave，以及 PO 系列的十三个示例，鼓点改编自 Paul Wenzel 的 [Pocket Operations](https://www.lulu.com/shop/paul-wenzel/pocket-operations/paperback/product-1p7rp7wy.html)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。速度、配器和分段由模拟器补充。
 
 ## 模拟范围
 
