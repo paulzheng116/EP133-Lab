@@ -162,11 +162,11 @@ function clearPreview(){
   if(previewUrl)URL.revokeObjectURL(previewUrl)
   previewUrl=null
 }
-function playBlob(blob){
+function playBlob(blob,loop=false){
   const el=$('mixPlayer')
   el.pause()
   if(previewUrl)URL.revokeObjectURL(previewUrl)
-  previewUrl=URL.createObjectURL(blob);el.src=previewUrl;el.hidden=false
+  previewUrl=URL.createObjectURL(blob);el.src=previewUrl;el.loop=loop;el.hidden=false
   el.play().catch(()=>{})
 }
 function recipe(pr){
@@ -260,7 +260,7 @@ function showComposer(){
       if(token!==generation||$('arranger').hidden)return
       trackBlob=blob
       if(save)downloadWav(blob,'EP133-'+(pr.own?'My-beat':ex.title)+'-'+ex.bpm)
-      else playBlob(blob)
+      else playBlob(blob,true)
       $('status').textContent=t('立体声 WAV · 44.1 kHz / 16 位 · 包含 1.5 秒尾音','Stereo WAV · 44.1 kHz / 16-bit · 1.5 s tail')
     }catch(error){
       if(token===generation)$('status').textContent=error.message==='empty'?t('没有可听的音符。请检查组开关、小节数和原循环。','No audible notes. Check groups, bars and the source loop.'):t('无法合成，试试减少小节数。','Could not render. Try fewer bars.')

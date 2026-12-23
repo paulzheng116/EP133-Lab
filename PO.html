@@ -577,6 +577,8 @@ let next=0
 function tick(){
  pos=(pos+1)%16
  if(view==='compose'&&pos===0){
+  // Start over from the first section when the song ends, like a chain on hardware.
+  if(!chain.length)chain=s.bars.flatMap((bars,i)=>Array(bars).fill(i))
   if(!chain.length){stop();render();return}
   s.bank=chain.shift()
   render()
@@ -603,7 +605,7 @@ function play(){
  if(timer)stop()
  else{
   audio()
-  if(view==='compose')chain=s.bars.flatMap((bars,i)=>Array(bars).fill(i))
+  chain=[]
   next=performance.now()
   tick()
  }
