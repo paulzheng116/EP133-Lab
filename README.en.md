@@ -66,4 +66,4 @@ Hardware references · [Erase](https://teenage.engineering/guides/ep-133/play-an
 
 ## License
 
-The original code is licensed under the [MIT License](LICENSE). This is an unofficial, non-commercial practice tool unaffiliated with teenage engineering. The MIT license excludes teenage engineering’s panel artwork, including copies embedded in HTML and screenshots. Commercial use of that artwork requires written authorization under [their terms](https://teenage.engineering/terms-of-service). Lucide icons retain [their own licenses](icons-license.txt).
+The original code is licensed under the [MIT License](LICENSE). This is an unofficial, non-commercial practice tool unaffiliated with teenage engineering. The MIT license excludes teenage engineering’s panel artwork, including copies embedded in HTML and screenshots. Commercial use of that artwork requires written authorization under [their terms](https://teenage.engineering/terms-of-service). The Pocket Operator bodies are SVG redraws based on the hardware. The MIT license does not cover teenage engineering’s product names, logos or designs. Lucide icons retain [their own licenses](icons-license.txt).

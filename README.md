@@ -66,4 +66,5 @@
 原创代码采用 [MIT 许可证](LICENSE)。本项目为非官方、非商业练习工具，与 teenage engineering 无隶属关系。
 
 - MIT 许可不涵盖 teenage engineering 的面板图，包括 `panel.svg`、HTML 内嵌副本和截图中的面板。根据[官方条款](https://teenage.engineering/terms-of-service)，商业使用官方素材须取得书面授权。
+- PO 系列机身是参照实物重绘的 SVG。MIT 许可不涵盖 teenage engineering 的产品名称、标志和外观设计。
 - Lucide 图标遵循[原许可](icons-license.txt)。
